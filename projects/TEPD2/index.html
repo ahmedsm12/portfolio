@@ -1,0 +1,3414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملف إنجاز المعلم الطالب | معاوية خالد محمد أمين الربابعة — الدبلوم المهني في التعليم</title>
+  <meta name="description" content="ملف الإنجاز المهني الإلكتروني للمعلم معاوية خالد محمد أمين الربابعة (197911) ضمن متطلبات الدبلوم المهني في التعليم — أكاديمية الملكة رانيا لتدريب المعلمين (QRTA).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+/* ==========================================================================
+   ملف إنجاز المعلم الطالب — الدبلوم المهني في التعليم (QRTA)
+   Inspired by open-source academic portfolio repos (al-folio / academicpages)
+   Clean, scholarly, editorial RTL stylesheet — zero AI slop.
+   ========================================================================== */
+
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-alt: #f3f1ec;
+  --ink: #1c2127;
+  --ink-muted: #525962;
+  --border: #dcd8cf;
+  --border-strong: #c5bfb2;
+
+  /* Authentic QRTA-inspired muted heritage palette */
+  --gold: #8c734b;
+  --gold-soft: #f5f0e6;
+  --teal: #1b4d5c;
+  --teal-soft: #eaf1f3;
+  --olive: #4a6144;
+  --olive-soft: #eef2ec;
+  --burgundy: #73393e;
+  --burgundy-soft: #f6eced;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --sidebar-w: 280px;
+  --content-max: 980px;
+  --shadow-sm: 0 1px 2px rgba(28, 33, 39, 0.04);
+  --shadow-md: 0 4px 12px rgba(28, 33, 39, 0.06);
+
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-serif: "Amiri", "Traditional Arabic", Georgia, serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  direction: rtl;
+  text-align: right;
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Mobile Header ---------- */
+.mobile-topbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mobile-topbar-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ---------- App Shell ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar TOC ---------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 1.4rem 1.1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sidebar-brand {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.sidebar-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  margin: 0 0 0.25rem;
+}
+
+.sidebar-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--ink);
+}
+
+.sidebar-meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0.25rem 0 0;
+}
+
+.toc-group {
+  margin-bottom: 0.85rem;
+}
+
+.toc-group-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: none;
+  margin: 0 0 0.35rem;
+  padding-right: 0.45rem;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 0.32rem 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink);
+  border-right: 2px solid transparent;
+  border-bottom: none;
+  border-radius: 3px 0 0 3px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.toc-list a:hover {
+  background: var(--surface-alt);
+  color: var(--teal);
+}
+
+.toc-list a.active {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-right-color: var(--teal);
+  font-weight: 600;
+}
+
+.sidebar-actions {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 33, 39, 0.38);
+  z-index: 55;
+}
+
+/* ---------- Main Content ---------- */
+.main {
+  padding: 2.25rem 2.75rem 4rem;
+}
+
+.container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* ---------- Cover / Page 1 ---------- */
+.cover-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 2.4rem 2.2rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2.25rem;
+}
+
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.institution-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold-soft);
+  border: 1px solid #e0d4be;
+  color: #6b5633;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.cover-year {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+
+.cover-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.75rem;
+  max-width: 68ch;
+}
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.6rem;
+}
+
+.meta-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.meta-value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cover-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn:hover {
+  background: var(--surface-alt);
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.btn-primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #143c48;
+  border-color: #143c48;
+  color: #ffffff;
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
+.btn-gold:hover {
+  background: #735e3c;
+  border-color: #735e3c;
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 0.32rem 0.68rem;
+  font-size: 0.8rem;
+}
+
+/* ---------- Stats Strip ---------- */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+/* ---------- Sections & Required Subheadings ---------- */
+.portfolio-section {
+  scroll-margin-top: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.part-banner {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.45rem;
+  margin: 3rem 0 1.4rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.part-banner-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.72rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.section-lead {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  margin: 0.45rem 0 1.35rem;
+  max-width: 72ch;
+}
+
+/* Required portfolio item subheading — highlighted cleanly */
+.req-subheading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2rem 0 0.9rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--surface-alt);
+  border-right: 4px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  scroll-margin-top: 1.5rem;
+}
+
+.req-subheading.domain-knowledge {
+  border-right-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.req-subheading.domain-practice {
+  border-right-color: var(--olive);
+  background: var(--olive-soft);
+}
+
+.req-subheading.domain-ethics {
+  border-right-color: var(--burgundy);
+  background: var(--burgundy-soft);
+}
+
+.req-num {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Cards & Grids ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card + .card {
+  margin-top: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* ---------- Evidence List / File Items ---------- */
+.evidence-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.85rem;
+}
+
+.evidence-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.evidence-item:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.evidence-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.evidence-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.evidence-desc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.evidence-meta {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: auto;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.badge-pdf { background: #faecec; border-color: #e6caca; color: #7a2c2c; }
+.badge-docx { background: #ebf2fa; border-color: #cad9ec; color: #204c80; }
+.badge-xlsx { background: #eaf4ec; border-color: #c5dfc9; color: #235c33; }
+.badge-pptx { background: #fbf1e7; border-color: #ead3bc; color: #87471a; }
+.badge-txt { background: #f2f1ed; border-color: #d8d5cc; color: #4d493f; }
+.badge-img { background: #f4effa; border-color: #dccceb; color: #5b3882; }
+.badge-case { background: var(--gold-soft); border-color: #dfd1b8; color: #6b5633; }
+
+/* ---------- Essay / Prose Block ---------- */
+.prose-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.prose-card p {
+  margin: 0 0 1rem;
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.prose-card p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-signature {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.word-count-pill {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid #c9dce2;
+  padding: 0.14rem 0.5rem;
+  border-radius: 3px;
+}
+
+/* ---------- Expandable Reader (details/summary) ---------- */
+details.reader-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.7rem;
+  overflow: hidden;
+}
+
+details.reader-item[open] {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+details.reader-item summary {
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--surface);
+  transition: background-color 0.12s ease;
+}
+
+details.reader-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.reader-item summary:hover {
+  background: var(--surface-alt);
+}
+
+.summary-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.summary-toggle-icon {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  transition: transform 0.18s ease;
+}
+
+details.reader-item[open] .summary-toggle-icon {
+  transform: rotate(180deg);
+}
+
+.reader-body {
+  padding: 1.05rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: #fdfcfa;
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.reader-body p {
+  margin: 0 0 0.75rem;
+}
+
+.reader-body ul, .reader-body ol {
+  margin: 0.3rem 0 0.85rem;
+  padding-right: 1.35rem;
+}
+
+.reader-body li {
+  margin-bottom: 0.3rem;
+}
+
+.reader-footer {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  margin: 0.9rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+
+thead th {
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: right;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: #fbfaf7;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ---------- Research Highlight & Poster Preview ---------- */
+.research-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1rem;
+}
+
+.metric-card.gold { border-top-color: var(--gold); }
+.metric-card.olive { border-top-color: var(--olive); }
+
+.metric-kicker {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.metric-val {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0.25rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-delta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--olive);
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0;
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+}
+
+.chart-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.75rem;
+}
+
+.chart-box {
+  position: relative;
+  height: 230px;
+}
+
+.poster-banner-card {
+  background: linear-gradient(135deg, #1b4d5c 0%, #153c48 100%);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin: 1rem 0 1.25rem;
+  border: 1px solid #133540;
+}
+
+.poster-banner-text h4 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  margin: 0 0 0.3rem;
+  color: #ffffff;
+}
+
+.poster-banner-text p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #d6e4e8;
+  max-width: 58ch;
+}
+
+/* ---------- Certificates Gallery ---------- */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cert-issuer {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.cert-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.cert-date {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Filter Bar ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.filter-input {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.filter-chip {
+  padding: 0.36rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+/* ---------- Callout Note ---------- */
+.callout {
+  background: var(--gold-soft);
+  border: 1px solid #e2d5be;
+  border-right: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.05rem;
+  font-size: 0.88rem;
+  color: #4f4026;
+  margin: 0.85rem 0;
+}
+
+/* ---------- TOC Index Section ---------- */
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.index-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.05rem 1.15rem;
+}
+
+.index-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.index-card ol {
+  margin: 0;
+  padding-right: 1.25rem;
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 3.5rem;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-topbar {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    z-index: 70;
+    transition: right 0.22s ease;
+    box-shadow: -8px 0 24px rgba(28, 33, 39, 0.14);
+  }
+
+  .sidebar.open {
+    right: 0;
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+  }
+
+  .main {
+    padding: 1.4rem 1rem 3rem;
+  }
+
+  .cover-section {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .prose-card {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .grid-2, .grid-3, .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .sidebar, .mobile-topbar, .sidebar-backdrop, .filter-bar, .no-print {
+    display: none !important;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .main {
+    padding: 0;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .card, .cover-section, .prose-card, details.reader-item {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  details.reader-item .reader-body {
+    display: block !important;
+  }
+
+  a {
+    color: var(--ink);
+  }
+}
+
+/* ---------- In-Browser Smooth Preview Modal (Desktop & Mobile) ---------- */
+body.modal-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.preview-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.preview-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 26, 32, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.preview-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 960px);
+  max-height: 90vh;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 20px 55px rgba(15, 22, 28, 0.26);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(14px) scale(0.985);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.preview-modal.is-open .preview-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.preview-header-info {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.preview-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.preview-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 38px;
+  height: 36px;
+  padding: 0 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.preview-close-btn:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #ffffff;
+}
+
+.preview-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.35rem 1.6rem 2rem;
+  background: #fbfaf7;
+  line-height: 1.85;
+  font-size: 0.94rem;
+}
+
+/* Previewed Document Content Typography */
+.pv-doc h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--teal);
+  margin: 0.25rem 0 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pv-doc h4 {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--ink);
+  margin: 1.1rem 0 0.45rem;
+}
+
+.pv-doc p {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+
+.pv-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  margin: 0.85rem 0 1.1rem;
+}
+
+.pv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.pv-table th, .pv-table td {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  text-align: right;
+}
+
+.pv-table th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pv-slide {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--teal);
+  border-radius: 6px;
+  padding: 1.2rem 1.35rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pv-slide-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid #dfd1b8;
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.pv-slide h4 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--teal);
+}
+
+.pv-sheet-badge {
+  display: inline-block;
+  margin: 0.25rem 0.25rem 0.25rem 0;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.78rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--ink-muted);
+}
+
+.pv-note {
+  background: var(--gold-soft);
+  border: 1px solid #dfd1b8;
+  border-right: 4px solid var(--gold);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  color: #4f4026;
+  margin: 0.85rem 0;
+}
+
+.pv-image-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.pv-image-wrap img {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+/* PDF Canvas Stack (Mobile-Friendly!) */
+.pv-pdf-status {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.75rem;
+  padding: 0.45rem;
+  background: var(--surface-alt);
+  border-radius: 4px;
+}
+
+.pv-pdf-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.pv-pdf-pages canvas {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 820px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pv-pdf-iframe {
+  width: 100%;
+  height: 74vh;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 1.05rem;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .preview-modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .preview-dialog {
+    width: 100%;
+    height: 94vh;
+    max-height: 94vh;
+    border-radius: 14px 14px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+  .preview-header {
+    padding: 0.7rem 0.85rem;
+  }
+  .preview-body {
+    padding: 1rem 0.95rem 1.5rem;
+  }
+  .preview-header-actions .btn-hide-mobile {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-modal, .preview-dialog {
+    transition: none;
+  }
+}
+
+/* ---------- Academic Portrait on Cover ---------- */
+.cover-hero {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  gap: 1.75rem;
+  align-items: center;
+  margin-bottom: 1.65rem;
+}
+
+.cover-portrait-frame {
+  width: 170px;
+  height: 196px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  box-shadow: var(--shadow-md);
+  background: var(--surface-alt);
+  justify-self: end;
+}
+
+.cover-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .cover-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1.15rem;
+  }
+  .cover-portrait-frame {
+    width: 138px;
+    height: 158px;
+    justify-self: center;
+    order: -1;
+  }
+  .cover-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ---------- Action Research Photo Gallery ---------- */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.photo-tile {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.photo-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  background: var(--surface-alt);
+}
+
+.photo-tile-caption {
+  display: block;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  line-height: 1.4;
+}
+
+/* Cleanly hide technical file-extension badges without disrupting layout */
+.badge-pdf, .badge-docx, .badge-xlsx, .badge-pptx, .badge-txt, .badge-img, #previewBadge {
+  display: none !important;
+}
+/* ---------- Teachers Standards Alignment Chips ---------- */
+.std-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: -0.4rem 0 0.9rem;
+}
+
+.std-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid #c9dce2;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+a.std-chip:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.std-chip.practice {
+  color: var(--olive);
+  background: var(--olive-soft);
+  border-color: #c8d9c4;
+}
+
+a.std-chip.practice:hover {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: #ffffff;
+}
+
+.std-chip.ethics {
+  color: var(--burgundy);
+  background: var(--burgundy-soft);
+  border-color: #e2c9cc;
+}
+
+a.std-chip.ethics:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #ffffff;
+}
+
+.std-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.std-summary-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  text-align: center;
+}
+
+.std-summary-box.teal { border-top-color: var(--teal); }
+.std-summary-box.olive { border-top-color: var(--olive); }
+.std-summary-box.burgundy { border-top-color: var(--burgundy); }
+
+.std-summary-val {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.std-summary-label {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  margin-top: 0.2rem;
+}
+
+.std-matrix-domain {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1.55rem 0 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--surface-alt);
+  border-right: 4px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.std-matrix-domain.knowledge {
+  background: var(--teal-soft);
+  border-right-color: var(--teal);
+}
+
+.std-matrix-domain.practice {
+  background: var(--olive-soft);
+  border-right-color: var(--olive);
+}
+
+.std-matrix-domain.ethics {
+  background: var(--burgundy-soft);
+  border-right-color: var(--burgundy);
+}
+
+.std-domain-count {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.14rem 0.52rem;
+  border-radius: 3px;
+}
+
+tr.std-sub-row td {
+  background: #f5f3ee !important;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.48rem 0.85rem;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+}
+
+tr.std-row {
+  scroll-margin-top: 4.5rem;
+}
+
+tr.std-row:target td {
+  background: #fff6dc !important;
+  box-shadow: inset 0 1px 0 #d9b96f, inset 0 -1px 0 #d9b96f;
+  transition: background-color 0.4s ease;
+}
+
+.std-ev-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.32rem;
+}
+
+.std-ev-link {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 0.14rem 0.5rem;
+  border-radius: 3px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.std-ev-link:hover {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.std-ev-link.sec-jump {
+  background: var(--gold-soft);
+  border-color: #dfd1b8;
+  color: #6b5633;
+}
+
+.std-ev-link.sec-jump:hover {
+  background: #eadfc8;
+  color: #4f4026;
+}
+
+.std-rationale {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin-top: 0.25rem;
+}
+
+@media print {
+  .std-domain-block, tr.std-row, tr.std-sub-row {
+    display: revert !important;
+  }
+}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="js/previews.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Mobile Top Bar -->
+  <header class="mobile-topbar">
+    <span class="mobile-topbar-title">ملف إنجاز — معاوية الربابعة</span>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span>الفهرس</span>
+    </button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="layout">
+    <!-- Persistent Sidebar Navigation (Table of Contents) -->
+    <aside class="sidebar" id="sidebar" aria-label="فهرس ملف الإنجاز">
+      <div class="sidebar-brand">
+        <p class="sidebar-kicker">أكاديمية الملكة رانيا لتدريب المعلمين</p>
+        <h2 class="sidebar-name">معاوية الربابعة</h2>
+        <p class="sidebar-meta">اللغة العربية • الرقم: 197911</p>
+      </div>
+
+      <nav>
+        <div class="toc-group">
+          <p class="toc-group-label">القسم الأول: معلومات أساسية</p>
+          <ul class="toc-list">
+            <li><a href="#cover" class="active">الصفحة الأولى — الغلاف</a></li>
+            <li><a href="#bio">الصفحة الثانية — نبذة عن المعلم</a></li>
+            <li><a href="#toc-index">الصفحة الثالثة — الفهرس</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <p class="toc-group-label">القسم الثاني: رحلة الدبلوم</p>
+          <ul class="toc-list">
+            <li><a href="#closing-statement">البيان الختامي</a></li>
+            <li><a href="#knowledge-domain">أولًا: أدلة المعرفة المهنية</a></li>
+            <li><a href="#forum-discussions">منتدى مناقشات الدبلوم (7)</a></li>
+            <li><a href="#case-studies">دراسات الحالة وتحليلها (4)</a></li>
+            <li><a href="#practice-domain">ثانيًا: أدلة الممارسة المهنية</a></li>
+            <li><a href="#action-research">البحث الاستقصائي والبوستر</a></li>
+            <li><a href="#ethics-domain">ثالثًا: أدلة الأخلاقيات المهنية</a></li><li><a href="#standards-matrix">مصفوفة ربط معايير المعلمين</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <p class="toc-group-label">أقسام إضافية</p>
+          <ul class="toc-list">
+            <li><a href="#initiatives">بصمات تربوية — مبادرات تُلهم</a></li>
+            <li><a href="#archive">الأرشيف الكامل للمرفقات </a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-actions">
+        <a class="btn btn-primary btn-sm" href="poster.html" target="_blank" rel="noopener noreferrer">فتح بوستر البحث الاستقصائي</a>
+        <a class="btn btn-sm" href="files/guide/portfolio-guide.pdf" target="_blank" rel="noopener noreferrer">دليل ملف الإنجاز</a>
+        <button class="btn btn-sm" type="button" onclick="window.print()">طباعة الملف / حفظ PDF</button>
+      </div>
+    </aside>
+
+    <!-- Main Portfolio Content -->
+    <main class="main">
+      <div class="container">
+
+        <!-- ============================================================
+             القسم الأول: معلومات أساسية — الصفحة الأولى: الغلاف
+             ============================================================ -->
+        <section id="cover" class="cover-section portfolio-section" aria-label="غلاف ملف الإنجاز">
+          <div class="cover-top">
+            <span class="institution-badge">أكاديمية الملكة رانيا لتدريب المعلمين (QRTA) — الدبلوم المهني في التعليم</span>
+            <span class="cover-year">العام الدراسي: 2026 / 2027</span>
+          </div>
+
+          <div class="cover-hero"><div><h1 class="cover-title">ملف إنجاز المعلم الطالب</h1>
+          <p class="cover-subtitle">
+            توثيق منهجي للأدلة والشواهد المهنية في مجالات المعرفة المهنية، والممارسة المهنية، والأخلاقيات المهنية،
+            مُعدّ وفق الدليل الإرشادي الرسمي لملف الإنجاز في الدبلوم المهني في التعليم (المسار المتخصص — اللغة العربية).
+          </p></div><div class="cover-portrait-frame"><img src="files/profile.jpg" alt="الصورة الشخصية للمعلم معاوية خالد محمد أمين الربابعة"></div></div>
+
+          <div class="cover-grid">
+            <div class="meta-card">
+              <span class="meta-label">اسم المعلم الطالب</span>
+              <span class="meta-value">معاوية خالد محمد أمين الربابعة</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">التخصص والمسار</span>
+              <span class="meta-value">المسار المتخصص — اللغة العربية</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">اسم المرشد الأكاديمي (مدرّس المعلمين)</span>
+              <span class="meta-value">د. ميساء يحيى</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">الرقم الوزاري / الأكاديمي</span>
+              <span class="meta-value">197911</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">المدرسة والمديرية</span>
+              <span class="meta-value">اليوبيل الذهبي الثانوية للبنين — لواء ماركا</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">مدير المدرسة / الصديق الناقد</span>
+              <span class="meta-value">أ. محمد عبد الفتاح / أ. إياد العضيدي</span>
+            </div>
+          </div>
+
+          <div class="cover-cta-row">
+            <a class="btn btn-primary" href="#toc-index">استعراض فهرس الملف</a>
+            <a class="btn btn-gold" href="poster.html" target="_blank" rel="noopener noreferrer">عرض بوستر البحث الاستقصائي</a>
+            <a class="btn" href="files/guide/portfolio-guide.pdf" target="_blank" rel="noopener noreferrer">فتح دليل ملف الإنجاز الرسمي</a>
+          </div>
+        </section>
+
+        <!-- Quick Verified Stats -->
+        <div class="stats-strip" aria-label="ملخص محتويات الملف">
+          <div class="stat-box">
+            <span class="stat-num">79</span>
+            <span class="stat-label">ملفًا وشاهدًا فريدًا</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">7</span>
+            <span class="stat-label">مناقشات منتدى كاملة</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">4</span>
+            <span class="stat-label">دراسات حالة محللة</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">3</span>
+            <span class="stat-label">مقالات نقدية وتأملية</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">5</span>
+            <span class="stat-label">شهادات تدريبية (QRTA)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">11</span>
+            <span class="stat-label">سنة خبرة تدريسية</span>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             القسم الأول — الصفحة الثانية: نبذة عن المعلم
+             ============================================================ -->
+        <section id="bio" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">الصفحة الثانية: نبذة مختصرة عن المعلم الطالب</h2>
+            <span class="part-banner-label">القسم الأول — معلومات أساسية</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3 class="req-subheading" style="margin-top:0;">المؤهلات الأكاديمية</h3>
+              <ul style="margin:0; padding-right:1.2rem; font-size:0.9rem;">
+                <li><strong>بكالوريوس في اللغة العربية وآدابها</strong></li>
+                <li>طالب الدبلوم المهني في التعليم — أكاديمية الملكة رانيا لتدريب المعلمين (QRTA)، المسار المتخصص (اللغة العربية).</li>
+                <li>الرقم الوزاري / الأكاديمي: <strong>197911</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 class="req-subheading" style="margin-top:0;">الخبرات التدريسية</h3>
+              <ul style="margin:0; padding-right:1.2rem; font-size:0.9rem;">
+                <li><strong>11 سنة خبرة</strong> في تدريس مبحث اللغة العربية للمرحلتين الأساسية والثانوية.</li>
+                <li>المدرسة الحالية: <strong>مدرسة اليوبيل الذهبي الثانوية للبنين</strong> — مديرية التربية والتعليم للواء ماركا.</li>
+                <li>الاهتمامات التربوية: التعلم النشط، الأسئلة السابرة، التمايز والتصميم الشامل للتعلم (UDL)، وتوظيف الذكاء الاصطناعي التربوي بمسؤولية.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 class="req-subheading" style="margin-top:0;">الدورات التدريبية المعتمدة</h3>
+              <ul style="margin:0; padding-right:1.2rem; font-size:0.88rem;">
+                <li>الثقافة الرقمية: أساسيات العمل عبر الإنترنت (أبريل 2026)</li>
+                <li>لنتعلم بذكاء: الذكاء الاصطناعي في التعليم (أغسطس 2026)</li>
+                <li>اصنع مستقبل طلبتك: ستيم في التعليم (أغسطس 2026)</li>
+                <li>هندسة الأوامر في التعليم — عربي (أغسطس 2026)</li>
+                <li>إدارة السلوك — المرشدين ومقدمي الرعاية (أغسطس 2026)</li>
+              </ul>
+              <p style="margin:0.65rem 0 0; font-size:0.82rem;">
+                <a href="#ethics-certificates">عرض وتحميل جميع الشهادات &larr;</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             القسم الأول — الصفحة الثالثة: الفهرس
+             ============================================================ -->
+        <section id="toc-index" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">الصفحة الثالثة: الفهرس العام لمحتويات الملف</h2>
+            <span class="part-banner-label">القسم الأول — معلومات أساسية</span>
+          </div>
+          <p class="section-lead">يستعرض الفهرس أدناه كافة الأقسام والعناوين الفرعية المطلوبة في الدليل الإرشادي لملف الإنجاز، مع روابط انتقال مباشر لكل قسم.</p>
+
+          <div class="index-grid">
+            <div class="index-card">
+              <h4>القسم الأول: معلومات أساسية</h4>
+              <ol>
+                <li><a href="#cover">الصفحة الأولى — الغلاف التعريفي</a></li>
+                <li><a href="#bio">الصفحة الثانية — نبذة عن المعلم الطالب</a></li>
+                <li><a href="#toc-index">الصفحة الثالثة — الفهرس العام</a></li>
+              </ol>
+            </div>
+
+            <div class="index-card">
+              <h4>رحلة الدبلوم والبيان الختامي</h4>
+              <ol>
+                <li><a href="#closing-statement">البيان الختامي التأملي</a></li>
+                <li><a href="#standards-matrix">مصفوفة ربط معايير المعلمين (38 معيارًا)</a></li>
+                <li><a href="#initiatives">بصمات تربوية — مبادرات تُلهم</a></li>
+                <li><a href="#archive">الأرشيف الكامل للمرفقات (66 وثيقة)</a></li>
+              </ol>
+            </div>
+
+            <div class="index-card">
+              <h4>أدلة المعرفة المهنية</h4>
+              <ol>
+                <li><a href="#knowledge-essays">المقالة النقدية — المقالات التأملية</a></li>
+                <li><a href="#knowledge-content">تحليل محتوى دروس</a></li>
+                <li><a href="#knowledge-course1">مهمات المساق الأول ومنتدى المناقشات (7)</a></li>
+                <li><a href="#case-studies">دراسات الحالة وتحليلها دون تنفيذ (4)</a></li>
+                <li><a href="#knowledge-practices">تحليل ممارسات صفية</a></li>
+              </ol>
+            </div>
+
+            <div class="index-card">
+              <h4>أدلة الممارسة المهنية</h4>
+              <ol>
+                <li><a href="#practice-lessons">خطط الدروس والدمج والتمايز</a></li>
+                <li><a href="#practice-activities">أنشطة صفية مبتكرة</a></li>
+                <li><a href="#practice-course2">مهمات المساق الثاني (البيداغوجيا)</a></li>
+                <li><a href="#action-research">مخطط وتقرير البحث الاستقصائي والبوستر</a></li>
+                <li><a href="#practice-assessment">أدوات التقويم والاختبار وجدول المواصفات</a></li>
+                <li><a href="#practice-edtech">الأدوات الرقمية والتدريس الإلكتروني</a></li>
+                <li><a href="#practice-forms">أداة التطور المهني، الإرشادية، التدريس المصغر، الملاحظة</a></li>
+              </ol>
+            </div>
+
+            <div class="index-card">
+              <h4>أدلة الأخلاقيات المهنية</h4>
+              <ol>
+                <li><a href="#ethics-certificates">شهادات حضور الدورات التدريبية (5)</a></li>
+                <li><a href="#ethics-evaluations">تقييمات الصديق الناقد ومدير المدرسة</a></li>
+                <li><a href="#ethics-future-plan">خطة تطوير مهني مستقبلية</a></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             القسم الثاني: رحلة الدبلوم — البيان الختامي
+             ============================================================ -->
+        <section id="closing-statement" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">البيان الختامي: رحلة تأمل في الدبلوم المهني</h2>
+            <span class="part-banner-label">القسم الثاني — رحلة الدبلوم</span>
+          </div>
+
+          <h3 class="req-subheading">
+            <span>البيان الختامي</span>
+            
+          </h3>
+
+          <article class="prose-card">
+            <p>
+              بعد أحد عشر عامًا من التدريس في مبحث اللغة العربية، كان من السهل أن أركن إلى خبراتي المتراكمة وأعدّ طرائقي المعتادة كافيةً لتحقيق أهداف المنهاج. غير أنّ إحساسي المستمر بأنّ بعض الطلبة يكتفون بترديد القاعدة دون استيعابها، وأنّ قلةً منهم تستحوذ على النقاش الصفي بينما يلتزم الآخرون الصمت، هو الدافع الحقيقي الذي قادني إلى الالتحاق بالدبلوم المهني في التعليم لدى أكاديمية الملكة رانيا لتدريب المعلمين. لم أدخل البرنامج باحثًا عن شهادةٍ إضافية، بل عن أدواتٍ علمية تعينني على تجديد ممارساتي، وفهمِ ما يجري فعلًا في عقل الطالب أثناء الحصة، وبناءِ صفٍّ أكثر عدلًا وتفاعلًا.
+            </p>
+            <p>
+              بدأتُ الرحلة وأنا أحمل اتجاهًا يركّز على جودة الشرح واكتمال المحتوى بوصفهما المعيار الأول لنجاح المعلم. كنتُ أُعِدّ خططي حول سؤالٍ واحد: «كيف سأشرح القاعدة بوضوح؟». ومع تقدّمي في مساق <strong>أساسيات التعلم والتعليم</strong>، تغيّر هذا السؤال جذريًا ليصبح: «كيف سيكتشف الطلبة القاعدة بأنفسهم؟ وكيف سأتحقق من فهم كلّ واحدٍ منهم؟». أدركتُ أنّ بيئة التعلم الاجتماعية الآمنة، والعلاقات الإيجابية القائمة على الاحترام المتبادل، وتوزيع الأدوار الواضحة في التعلم التعاوني ليست رفاهيةً صفية، بل شروطٌ أساسية لتحرير الطالب المتردد من رهبة الخطأ. كما نقلني فهم <strong>نموذج توملنسون للتمايز</strong> و<strong>التصميم الشامل للتعلم (UDL)</strong> من التدريس بقالبٍ واحد إلى تصميم مسارات متعددة ومهام متدرجة تتيح لكل متعلم الوصول إلى النتاج نفسه.
+            </p>
+            <p>
+              وتعمّق هذا التحول خلال مساق <strong>البيداغوجيا</strong> والخبرة المدرسية في مدرسة اليوبيل الذهبي الثانوية للبنين. فقد مارستُ توظيف <strong>الأسئلة السابرة</strong> ضمن بحثي الاستقصائي في درس «الهمزة المتطرفة» للصف الثامن الأساسي، وعاينتُ بالبيانات الفعلية كيف ارتفع متوسط أداء الطلبة من <strong>5.40</strong> إلى <strong>8.80</strong> من عشرة، وقفزت نسبة التعليل المنطقي الصحيح من <strong>25%</strong> إلى <strong>82%</strong>. وتعلمتُ كذلك أن أُخضع التقنية والذكاء الاصطناعي لسلطة النتاج التعليمي لا العكس، عبر نموذج <strong>I-CARE</strong>، وأن أحوّل حتى أخطاء الأدوات الذكية إلى فرصٍ لتدريب الطلبة على التدقيق اللغوي والتفكير الناقد.
+            </p>
+            <p>
+              لقد أعاد الدبلوم تشكيل هويتي المهنية؛ فلم أعد أنظر إلى نفسي ناقلًا للمعرفة فحسب، بل ممارسًا متأملًا وباحثًا إجرائيًا يتخذ قراراته في ضوء أدلةٍ حقيقية من عمل الطلبة، ويحتفي بالتغذية الراجعة من الصديق الناقد والزملاء بوصفها رافعةً للنمو المستمر. وأدركتُ أنّ التطوير المهني مسيرةٌ ممتدة مدى الحياة، غايتها أن يجد كل طالبٍ في غرفتي الصفية فرصةً عادلةً للفهم والمشاركة والنجاح.
+            </p>
+            <p>
+              وفي ختام هذا البيان، أتوجّه بخالص الشكر وعظيم التقدير إلى مرشدتي الأكاديمية <strong>الدكتورة ميساء يحيى</strong>، لما بذلته من توجيهٍ علميّ رصين، وتغذيةٍ راجعةٍ بنّاءة، ومتابعةٍ مستمرةٍ طوال جلسات الإرشاد والخبرات المدرسية؛ فقد كانت ملاحظاتها الدقيقة البوصلةَ التي أسهمت في تجويد ممارساتي، وتحويل التحديات الميدانية إلى فرصِ نموٍّ مهنيّ ملموس. كما أشكر إدارة مدرسة اليوبيل الذهبي الثانوية للبنين ممثلةً بمديرها الأستاذ <strong>محمد عبد الفتاح</strong>، والصديقين الناقدين الأستاذ <strong>إياد العضيدي</strong> والأستاذ <strong>معاوية قواقنة</strong>، على تعاونهم المثمر ودعمهم المتواصل.
+            </p>
+            <div class="prose-signature">معاوية خالد محمد أمين الربابعة — 197911</div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             القسم الثاني: معايير المعلمين — أولًا: أدلة المعرفة المهنية
+             ============================================================ -->
+        <section id="knowledge-domain" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">معايير المعلمين — أولًا: أدلة المعرفة المهنية</h2>
+            <span class="part-banner-label">المعيار الأول — المعرفة المهنية</span>
+          </div>
+          <p class="section-lead">توثّق الأدلة الآتية فهم المعرفة التخصصية في اللغة العربية، وتحليل المحتوى، ونظريات التعلم، والمقالات النقدية والتأملية، ومهمات المساق الأول ومنتدى المناقشات، ودراسات الحالة.</p>
+
+          <!-- Subheading 1 -->
+          <h3 id="knowledge-essays" class="req-subheading domain-knowledge">
+            <span class="req-num">1.1</span>
+            <span>المقالة النقدية — المقالات التأملية</span>
+          </h3>
+          <div class="std-links"><a class="std-chip" href="#std-1-1-3">1.1.3: إجادة اللغة العربية</a><a class="std-chip" href="#std-1-1-4">1.1.4: نمو الطفل والجانب النفسي</a><a class="std-chip" href="#std-1-2-2">1.2.2: نظريات التعلم</a><a class="std-chip" href="#std-1-3-2">1.3.2: خصائص المتعلم والبيئة الملائمة</a><a class="std-chip" href="#std-2-2-5">2.2.5: بناء حجج منطقية مترابطة</a><a class="std-chip" href="#std-3-1-4">3.1.4: استخدام الموارد بنزاهة</a><a class="std-chip" href="#std-3-2-1">3.2.1: التطوير المهني مدى الحياة</a></div>
+          <p class="section-lead">ثلاث مقالات نقدية وتأملية كتبها المعلم الطالب خلال رحلة الدبلوم، متاحة للقراءة المُلخصة داخل الصفحة وللتحميل المباشر في تبويب جديد.</p>
+
+          <details class="reader-item" open>
+            <summary>
+              <span class="summary-left">
+                
+                <span>المقالة النقدية: كيف تسهم بيئة التعلم الاجتماعية وبناء العلاقات الإيجابية في تحسين عملية التعلم والتعليم؟ (9/9/2026)</span>
+              </span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p><strong>المحاور الرئيسة:</strong> أثر البيئة الصفية الداعمة في دافعية الطلبة ومشاركتهم؛ دور العلاقات الإيجابية بين المعلم والطلبة في تحسين التعلم؛ وأهمية العلاقات بين الأقران في تعزيز التعلم التعاوني ومهارات التواصل — مرتبطة بالمعيارين المهنيين <strong>(1.3.2)</strong> و<strong>(3.1.6)</strong>.</p>
+              <p><strong>أبرز التحولات المهنية الموثقة:</strong> الانتقال من تفسير صمت الطالب المتحفظ كضعف استعداد إلى تحليل طبيعة الموقف التعليمي؛ توظيف توزيع الأدوار (الكاتب، المتحدث، المنسق، الميقاتي)؛ والتعامل مع الإجابة غير الصحيحة كفرصة لكشف تفكير الطالب وتقديم تغذية راجعة بنّاءة، والتمييز بين المشاركة الشكلية والمشاركة التي تقود إلى تعلم حقيقي.</p>
+              <p><strong>المراجع المعتمدة:</strong> أكاديمية الملكة رانيا (2016)، الظفري والهدابي (2019)، الأسود وجعفور (2018)، طعيمة (2014)، عاشور والحوامدة (2018).</p>
+              <div class="reader-footer">
+                <a class="btn btn-primary btn-sm" href="files/foundations/critical-essay-social-environment.pdf" target="_blank" rel="noopener noreferrer">فتح المقالة الكاملة</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left">
+                
+                <span>المقال التأملي: توظيف الذكاء الاصطناعي والتصميم التعليمي (I-CARE) في التعليم الإلكتروني — درس الهمزة المتطرفة</span>
+              </span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p>مقال تأملي مبني على <strong>دورة جيبس التأملية</strong> (الوصف، المشاعر، التقييم، التحليل، الاستنتاج، خطة العمل) حول تصميم درس «الهمزة المتطرفة» للصف الثامن الأساسي وفق نموذج <strong>I-CARE</strong> باستخدام أدوات <code>Gemini</code> و<code>Quizizz AI</code> و<code>Padlet</code> و<code>Canva</code>.</p>
+              <p><strong>أبرز الخلاصات النقدية:</strong> الذكاء الاصطناعي مساعد قوي وليس بديلًا عن المعلم؛ التصميم الدرسي يسبق التقنية؛ تحويل أخطاء الأداة التوليدية الإملائية إلى نشاط تفكير ناقد يدرّب الطالب على دور المدقق اللغوي؛ وضرورة إعداد خطة بديلة غير معتمدة على الإنترنت ومراعاة الخصوصية والأمانة العلمية.</p>
+              <div class="reader-footer">
+                <a class="btn btn-primary btn-sm" href="files/pedagogy/reflective-essay-ai-icare.docx" target="_blank" rel="noopener noreferrer">فتح المقال التأملي الكامل</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left">
+                
+                <span>مقال تأملي ختامي: رحلتي في الدبلوم بوصفي معلمًا مختصًا في مبحث اللغة العربية</span>
+              </span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p>تأمل معمّق حول موقف صفي حدث يوم الأحد <strong>18/10/2026</strong> في درس «الهمزة المتطرفة» للصف الثامن الأساسي عند إدارة مجموعات التعلم التعاوني، وتفسيره في ضوء الأدب التربوي المحكّم: <code>Vygotsky (1978)</code>، <code>Johnson &amp; Johnson (1999)</code>، <code>Wood et al. (1976)</code>، <code>Rowe (1986)</code>، <code>Hattie &amp; Timperley (2007)</code>، <code>Tomlinson (2014)</code>، و<code>CAST (2024)</code>.</p>
+              <div class="reader-footer">
+                <a class="btn btn-primary btn-sm" href="files/school-experience/diploma-journey-essay.docx" target="_blank" rel="noopener noreferrer">فتح المقال الكامل</a>
+              </div>
+            </div>
+          </details>
+
+          <!-- Subheading 2 -->
+          <h3 id="knowledge-content" class="req-subheading domain-knowledge">
+            <span class="req-num">1.2</span>
+            <span>تحليل محتوى دروس</span>
+          </h3>
+          <div class="std-links"><a class="std-chip" href="#std-1-1-1">1.1.1: فهم المعرفة بالمبحث</a><a class="std-chip" href="#std-1-1-2">1.1.2: إيجاد خبرة ذات معنى</a><a class="std-chip" href="#std-1-4-1">1.4.1: متطلبات المنهاج المحلي</a><a class="std-chip" href="#std-1-4-2">1.4.2: تخطيط المناهج وتصميمها</a><a class="std-chip" href="#std-3-1-5">3.1.5: الالتزام تجاه المجتمع</a></div>
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">تحليل محتوى وحدة: معالم مدهشة (الهمزة المتطرفة)</h4>
+                
+              </div>
+              <p class="evidence-desc">تحليل شامل يتضمن المفردات والمفاهيم، التعميمات، الأنشطة والمهارات، القيم، الرسومات والجداول، الأدوات التكنولوجية (منصة سراج)، ومشروع خدمة مجتمعية (لوحات إرشادية مدرسية) — مع تغذية راجعة من أ. معاوية قواقنة.</p>
+              <div class="evidence-meta">
+                <span>6 حصص — المرحلة الأساسية</span>
+                <a href="files/school-experience/content-analysis-maalam.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">تتبع تطور مهارة القراءة الفهمية عبر الصفوف</h4>
+                
+              </div>
+              <p class="evidence-desc">تحليل التسلسل الرأسي لمهارة القراءة الفهمية من الصف الثالث (تمهيدي) إلى الصف الخامس (تطبيقي) وحتى الصف السابع (متقدم — النقد وربط النص بالواقع) استنادًا إلى الإطار العام للمنهاج.</p>
+              <div class="evidence-meta">
+                <span>تعاون: معاوية ربابعة ومعاوية قواقنة</span>
+                <a href="files/school-experience/reading-skill-progression.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">تحليل محتوى (مساق البيداغوجيا)</h4>
+                
+              </div>
+              <p class="evidence-desc">ملف تحليل محتوى تفصيلي مُعد ضمن متطلبات مساق البيداغوجيا لربط المعرفة التخصصية بالتخطيط والتقويم.</p>
+              <div class="evidence-meta">
+                <span>مساق البيداغوجيا</span>
+                <a href="files/pedagogy/content-analysis-pedagogy.doc" target="_blank" rel="noopener noreferrer">تحميل الملف &larr;</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subheading 3 -->
+          <h3 id="knowledge-course1" class="req-subheading domain-knowledge">
+            <span class="req-num">1.3</span>
+            <span>نماذج من مهمات المساق الأول الرئيسية (أساسيات التعلم والتعليم)</span>
+          </h3>
+          <div class="std-links"><a class="std-chip" href="#std-1-1-4">1.1.4: نمو الطفل والجانب النفسي</a><a class="std-chip" href="#std-1-2-2">1.2.2: فهم نظريات التعلم</a><a class="std-chip" href="#std-1-4-1">1.4.1: متطلبات المنهاج المحلي</a><a class="std-chip" href="#std-2-4-2">2.4.2: استخدام التمايز</a></div>
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">مهمة غايات المناهج وكفايات التعلم</h4>
+                
+              </div>
+              <p class="evidence-desc">بيان العلاقة بين غايات المنهاج المنبثقة من فلسفة التربية الوطنية وكفايات التعلم، مع تقديم تغذية راجعة أكاديمية لمجموعة الزملاء (مجموعة 13).</p>
+              <div class="evidence-meta">
+                <span>عمل جماعي وتغذية راجعة</span>
+                <a href="files/foundations/curriculum-goals-competencies.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">تحليل التمايز في درس اللغة العربية (كتابة نص وصفي)</h4>
+                
+              </div>
+              <p class="evidence-desc">تفكيك عناصر التمايز في المحتوى، والعمليات (محطات تعلم وتدرج بلوم)، والمنتج (8 خيارات إبداعية متعددة الذكاءات).</p>
+              <div class="evidence-meta">
+                <span>نموذج توملنسون</span>
+                <a href="files/foundations/differentiation-analysis.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">التخطيط في ضوء نظريات التعلم والخصائص النمائية</h4>
+                
+              </div>
+              <p class="evidence-desc">تخطيط حصة قرائية للصف الخامس وفق النظرية البنائية والخصائص النمائية للطفولة المتأخرة، مع تغذية راجعة من الصديق الناقد أ. معاوية قواقنة.</p>
+              <div class="evidence-meta">
+                <span>الخبرة المدرسية / المساق الأول</span>
+                <a href="files/school-experience/planning-learning-theories.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Forum Discussions (ALL 7 FULL TEXTS!) -->
+          <h3 id="forum-discussions" class="req-subheading domain-knowledge">
+            <span class="req-num">1.3.ب</span>
+            <span>مناقشات منتدى موقع الدبلوم المهني (7 مناقشات كاملة)</span>
+            <button type="button" class="btn btn-sm no-print" id="toggleAllForums" style="margin-right:auto;">فتح جميع المناقشات</button>
+          </h3>
+          <div class="std-links">
+            <a class="std-chip" href="#std-1-1-4">1.1.4: نمو الطفل والجانب النفسي</a>
+            <a class="std-chip" href="#std-1-2-2">1.2.2: نظريات التعلم</a>
+            <a class="std-chip" href="#std-1-3-1">1.3.1: الثقافة والتقاليد المحلية</a>
+            <a class="std-chip" href="#std-1-3-2">1.3.2: خصائص المتعلم والبيئة الملائمة</a>
+            <a class="std-chip" href="#std-1-3-3">1.3.3: ذوو الاحتياجات الخاصة</a>
+            <a class="std-chip" href="#std-1-4-2">1.4.2: تخطيط المناهج</a>
+            <a class="std-chip" href="#std-2-3-1">2.3.1: بيئة داعمة وآمنة</a>
+            <a class="std-chip" href="#std-2-4-2">2.4.2: استخدام التمايز</a>
+            <a class="std-chip" href="#std-3-1-3">3.1.3: التعامل باحترام ونزاهة</a>
+          </div>
+          <p class="section-lead">النصوص الكاملة لجميع المشاركات النقاشية التي أعدّها المعلم الطالب داخل منتدى الدبلوم المهني (مساق أساسيات التعلم والتعليم).</p>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left"><span>1. مناقشة أثر بناء العلاقات الإيجابية في بيئة التّعلم</span></span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p><strong>الأشخاص المؤثرون سلبًا في الفيديو:</strong> سائق الحافلة، موظفة الاستقبال، المعلمة، وموظفة المطبخ، وذلك عندما تصدر عنهم سلوكيات غير داعمة مثل الجفاء أو التقليل من شأن الطلبة أو تجاهل احتياجاتهم.</p>
+              <p><strong>الأشخاص المؤثرون إيجابًا:</strong> الفئات نفسها عندما تتسم تفاعلاتهم مع الطلبة بالاحترام والاهتمام والتشجيع وتقديم الدعم النفسي والمعنوي.</p>
+              <p><strong>أثر سلوكيات أصحاب العلاقة على تعلم الطلبة:</strong> تؤثر بشكل مباشر في دافعية الطلبة وتفاعلهم، وتعزز الثقة بالنفس والمشاركة دون خوف، وتنسجم مع المعيار المهني <strong>(2.3.1)</strong> الداعي إلى توفير بيئة تعلم داعمة وآمنة للتجربة والخطأ.</p>
+              <p><strong>تنمية مهارات التعلم الاجتماعي والانفعالي (SEL):</strong> عبر إشراك الطالب في أنشطة كالإذاعة والمسابقات والعمل الجماعي، وتشجيع الحوار وطرح الأسئلة والتعبير عن الذات، وإكساب الطلبة مهارات احترام الآخرين وتقبل الاختلاف والتواصل الفعّال والعمل ضمن فريق.</p>
+              <div class="reader-footer"><a class="btn btn-sm" href="files/foundations/forum-positive-relationships.txt" target="_blank" rel="noopener noreferrer">فتح الملف النصي</a></div>
+            </div>
+          </details>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left"><span>2. مناقشة أنواع المناهج (المنهاج الخفي والموروث الثقافي)</span></span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p><strong>المنهاج الخفي:</strong> يُعدّ من العوامل المؤثرة بعمق في العملية التعليمية، إذ قد يعزز المنهاج الرسمي أو يُضعفه؛ فعندما ينادي المنهاج بالحوار والمشاركة بينما يفرض المعلم آراءه يتجه الطلبة نحو التلقين، كما أن التركيز المفرط على الدرجات يربط النجاح بالتحصيل الرقمي لا الفهم العميق، وغياب العدالة يرسخ سلوكيات سلبية كالتعصب أو الاستسلام.</p>
+              <p><strong>توظيف الموروث الثقافي:</strong> في مادة اللغة العربية يمكن استثمار النصوص التراثية والأمثال والشعر العربي لتعميق الفهم وتنمية الذائقة اللغوية، اتساقًا مع رؤية <strong>ليف فيغوتسكي</strong> حول حدوث التعلم من خلال التفاعل مع البيئة الاجتماعية والثقافية.</p>
+              <div class="reader-footer"><a class="btn btn-sm" href="files/foundations/forum-curriculum-types.txt" target="_blank" rel="noopener noreferrer">فتح الملف النصي</a></div>
+            </div>
+          </details>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left"><span>3. مناقشة التدريس القائم على التمايز لتحقيق تكافؤ الفرص</span></span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p>يوضح <strong>نموذج توملنسون</strong> للتعلم المتمايز كيفية الوصول إلى جميع الطلبة وتحقيق فرص تعليمية متكافئة عبر مراعاة الاستعدادات والاهتمامات وأنماط التعلم، وذلك بتمايز أربعة عناصر رئيسة: <strong>المحتوى، العملية، الناتج، وبيئة التعلم</strong>.</p>
+              <p>ولا يعني التمايز تقديم تعليم مختلف بالكامل لكل طالب، بل توفير مسارات متعددة للوصول إلى الأهداف التعليمية نفسها، بما يمنح كل متعلم الدعم والتحدي المناسبين لقدراته.</p>
+              <div class="reader-footer"><a class="btn btn-sm" href="files/foundations/forum-differentiated-instruction.txt" target="_blank" rel="noopener noreferrer">فتح الملف النصي</a></div>
+            </div>
+          </details>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left"><span>4. مناقشة بناء بيئة تعلم داعمة وإدارتها</span></span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p><strong>أبعاد البيئة المثالية:</strong> ماديًا (تنظيم، إضاءة، وسائل متنوعة، مقاعد تسمح بالتفاعل)، نفسيًا (أمان، احترام، حرية التعبير دون خوف)، واجتماعيًا (تعاون، تقبل الآخر، علاقات إيجابية).</p>
+              <p><strong>اعتبارات الشمولية:</strong> الفروق الفردية، تنوع الوسائل (سمعية، بصرية، حركية)، مراعاة ذوي الاحتياجات الخاصة، والتعلم التعاوني. ومن <strong>الممارسات المقترحة</strong>: المجموعات الصغيرة، الأسئلة المفتوحة، الألعاب التعليمية، التعزيز الإيجابي، وإشراك الطلبة في وضع قواعد الصف (بدعم من النظرية البنائية).</p>
+              <div class="reader-footer"><a class="btn btn-sm" href="files/foundations/forum-supportive-environment.txt" target="_blank" rel="noopener noreferrer">فتح الملف النصي</a></div>
+            </div>
+          </details>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left"><span>5. مناقشة دور أصحاب العلاقة في عملية الدمج</span></span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p><strong>أصحاب العلاقة:</strong> معلم التربية الخاصة / غرفة المصادر، المرشد التربوي والنفسي، أولياء الأمور، الإدارة المدرسية، المعلمون (تطبيق التمايز)، والأقران (نشر ثقافة التقبل).</p>
+              <p><strong>التحديات والحلول المقترحة:</strong> معالجة الفروق الفردية الكبيرة بالتدريس المتمايز والأنشطة متعددة المستويات؛ وتخفيف ضيق الوقت والاكتظاظ بالتعلم التعاوني والتكنولوجيا والتنسيق مع غرفة المصادر؛ ومعالجة الملل والإحباط بأنشطة إثرائية للموهوبين ودعم مستمر لذوي الصعوبات وقواعد صفية واضحة.</p>
+              <div class="reader-footer"><a class="btn btn-sm" href="files/foundations/forum-stakeholders-inclusion.txt" target="_blank" rel="noopener noreferrer">فتح الملف النصي</a></div>
+            </div>
+          </details>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left"><span>6. مناقشة علاقة تحليل المحتوى المعرفي بالتخطيط</span></span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p>يساعد تحليل المحتوى المعلم على فهم المادة بصورة منظمة من خلال تحديد المفاهيم والمهارات والقيم والتعميمات وربطها بالأهداف التعليمية، وتطوير معرفته الذاتية عبر الإطار العام للمناهج ودليل المعلم ومنصة سراج وتبادل الخبرات.</p>
+              <p><strong>تطبيق مدرسي:</strong> عند تخطيط درس «الهمزة المتطرفة» في الصف الخامس جرى تحليل المحتوى إلى مفاهيم ومهارات جزئية، وتصميم أنشطة تبدأ بالملاحظة والاكتشاف وتنتهي بالتطبيق والتقويم، مما انعكس إيجابًا على إجابات الطلبة.</p>
+              <div class="reader-footer"><a class="btn btn-sm" href="files/foundations/forum-content-analysis-planning.txt" target="_blank" rel="noopener noreferrer">فتح الملف النصي</a></div>
+            </div>
+          </details>
+
+          <details class="reader-item">
+            <summary>
+              <span class="summary-left"><span>7. مناقشة الممارسات التدريسية في ظل نظريات التعلم والخصائص النمائية</span></span>
+              <span class="summary-toggle-icon">&#9662;</span>
+            </summary>
+            <div class="reader-body">
+              <p>إبراز وعي المعلمة بنظريات التعلم وخصائص النمو من خلال استثارة المعرفة السابقة وربطها بالمفاهيم الجديدة، وتوفير أنشطة جماعية تعاونية، وتنويع الوسائل البصرية والمحسوسة الملائمة للعمر، مع التشجيع المستمر والتغذية الراجعة الإيجابية التي تعزز ثقة الطلبة وتواصلهم.</p>
+              <div class="reader-footer"><a class="btn btn-sm" href="files/foundations/forum-learning-theories.txt" target="_blank" rel="noopener noreferrer">فتح الملف النصي</a></div>
+            </div>
+          </details>
+
+          <!-- Subheading 4: Case Studies (Explicitly analyzed WITHOUT implementing their content) -->
+          <h3 id="case-studies" class="req-subheading domain-knowledge">
+            <span class="req-num">1.4</span>
+            <span>نماذج من دراسة الحالة (تحليل نظري دون تنفيذ لمحتواها)</span>
+          </h3>
+          <div class="std-links"><a class="std-chip" href="#std-1-1-5">1.1.5: فهم أنواع التقييم</a><a class="std-chip" href="#std-1-3-1">1.3.1: الثقافة المحلية</a><a class="std-chip" href="#std-2-1-2">2.1.2: استراتيجيات ومصادر رقمية</a><a class="std-chip" href="#std-2-4-1">2.4.1: التقييم التكويني والختامي</a><a class="std-chip" href="#std-3-2-3">3.2.3: تطوير المدارس والمناهج</a></div>
+          <div class="callout">
+            <strong>ملاحظة منهجية:</strong> الأعمال الأربعة الآتية هي <strong>دراسات حالة وتحليل تربوي فقط</strong> أُنجزت ضمن المساق الأول (أساسيات التعلم والتعليم) والمساق الثاني (بيداغوجيا) <strong>دون تنفيذ ميداني لمحتواها</strong> داخل الصف، وتم توثيقها هنا بوضوح للفصل بينها وبين الأعمال الصفية المنفذة.
+          </div>
+
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">إدارة التغيير والصراع التربوي في بيئة مدرسية تقليدية</h4>
+                <span class="badge badge-case">دراسة حالة — المساق 1</span>
+              </div>
+              <p class="evidence-desc">تحليل معضلة مقاومة التغيير في مدرسة ثانوية للبنات (700 طالبة) بين معلمة جديدة تطبق التعلم النشط وثقافة تقليدية تركز على العلامات، مع اقتراح البديل الأفضل: الإبقاء على المعلمة مع دعم وتدريب مهني لجميع المعلمات وتطوير دور المنسقة.</p>
+              <div class="evidence-meta">
+                <span>تحليل دون تنفيذ</span>
+                <a href="files/foundations/case-study-change-management.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">تقويم تعلم الطالبات لمفهوم الفاعل (الصف السادس)</h4>
+                <span class="badge badge-case">دراسة حالة — المساق 2</span>
+              </div>
+              <p class="evidence-desc">تحليل أنواع التقويم في حصة المعلمة فاطمة (القبلي، التكويني الشفهي، القائم على الأداء، الختامي الكتابي، والتغذية الراجعة)، واقتراح بدائل كبطاقة الملاحظة، الأسئلة السابرة المتدرجة، بطاقة الخروج، والأنشطة العلاجية والإثرائية.</p>
+              <div class="evidence-meta">
+                <span>تحليل دون تنفيذ</span>
+                <a href="files/pedagogy/case-study-assessment-fael.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">دمج الذكاء الاصطناعي ضمن نموذج I-CARE لتعزيز مهارات التحدث (لغة إنجليزية)</h4>
+                <span class="badge badge-case">دراسة حالة — المساق 2</span>
+              </div>
+              <p class="evidence-desc">تحليل تجربة المعلم أحمد في الصف العاشر (EFL) عبر مراحل I-CARE الخمس باستخدام أدوات التعرف على الصوت (Duolingo، ELSA Speak، Talkpal AI Chat) وتحليل دور المعلم والطالب في كل مرحلة.</p>
+              <div class="evidence-meta">
+                <span>تحليل دون تنفيذ</span>
+                <a href="files/pedagogy/case-study-ai-icare-english.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">الأدوات والتطبيقات التكنولوجية العشر في المعادلات الخطية</h4>
+                <span class="badge badge-case">دراسة حالة — المساق 2</span>
+              </div>
+              <p class="evidence-desc">تصنيف 10 تطبيقات (Nearpod، Desmos، Khan Academy، Socrative، Google Classroom، Jamboard، GeoGebra، Edpuzzle، Padlet، YouTube) حسب مرحلة الدرس ونوع التقييم (قبلي، تكويني، ختامي، دعم ذاتي)، مع تغذية راجعة من الصديق الناقد أ. إياد العضيدي.</p>
+              <div class="evidence-meta">
+                <span>تحليل دون تنفيذ</span>
+                <a href="files/pedagogy/case-study-edtech-tools.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subheading 5 -->
+          <h3 id="knowledge-practices" class="req-subheading domain-knowledge">
+            <span class="req-num">1.5</span>
+            <span>تحليل ممارسات صفية بناءً على فهم المساق الأول</span>
+          </h3>
+          <div class="std-links"><a class="std-chip" href="#std-1-2-2">1.2.2: نظريات التعلم والسقالات</a><a class="std-chip" href="#std-1-3-2">1.3.2: خصائص المتعلم والبيئة الملائمة</a><a class="std-chip" href="#std-1-3-3">1.3.3: ذوو الاحتياجات الخاصة وصعوبات التعلم</a><a class="std-chip" href="#std-1-4-3">1.4.3: تقييم المنهاج</a></div>
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">ممارسات تعليمية تدعم تعلم الطلبة (السقالات التعليمية)</h4>
+                
+              </div>
+              <p class="evidence-desc">تحليل ثلاثة مواقف تعليمية تشمل السقالات التعليمية والنمذجة، وتوظيف منصة سراج، وتنفيذ التعليم المتمايز، وربطها بمعايير المعلمين (2.1.1 و2.1.2).</p>
+              <div class="evidence-meta">
+                <span>المساق الأول</span>
+                <a href="files/foundations/practices-supporting-learning.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">تقييم خطة درسية في ضوء عناصر التخطيط الفعّال</h4>
+                
+              </div>
+              <p class="evidence-desc">تقييم خطة درس «توماس أديسون» من حيث نتاجات التعلم الذكية، استراتيجية التدريس، أدوات التقويم، ومصادر التعلم ومدى ارتباطها بالإجراءات.</p>
+              <div class="evidence-meta">
+                <span>مهمة ختامية — المساق الأول</span>
+                <a href="files/foundations/lesson-plan-evaluation.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">دمج حالة: طالب يعاني من ضعف بصر شديد</h4>
+                
+              </div>
+              <p class="evidence-desc">تصميم إجراءات دامجة في البيئة الوجاهية والافتراضية (الخطوط المكبّرة، المقاعد الأمامية، الإضاءة المناسبة، الوسائل السمعية، وتنسيق أصحاب العلاقة).</p>
+              <div class="evidence-meta">
+                <span>الخبرة المدرسية</span>
+                <a href="files/school-experience/inclusion-case-visual-impairment.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             القسم الثاني — ثانيًا: أدلة الممارسة المهنية
+             ============================================================ -->
+        <section id="practice-domain" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">معايير المعلمين — ثانيًا: أدلة الممارسة المهنية</h2>
+            <span class="part-banner-label">المعيار الثاني — الممارسة المهنية</span>
+          </div>
+          <p class="section-lead">تضم هذه الفئة الأعمال الصفية المنفذة فعليًا داخل مدرسة اليوبيل الذهبي الثانوية للبنين، والبحث الاستقصائي الكامل مع البوستر الأكاديمي، وأدوات التقويم والتكنولوجيا الرقمية، ونماذج الإرشاد والملاحظة الرسمية.</p>
+
+          <!-- Subheading 2.1 -->
+          <h3 id="practice-lessons" class="req-subheading domain-practice">
+            <span class="req-num">2.1</span>
+            <span>خطط دروس توضح دمج المعرفة التربوية بالمبحث والدمج والتمايز</span>
+          </h3>
+          <div class="std-links"><a class="std-chip practice" href="#std-1-1-2">1.1.2: خبرة ذات معنى</a><a class="std-chip practice" href="#std-2-1-1">2.1.1: دمج المبحث والمعرفة البيداغوجية</a><a class="std-chip practice" href="#std-2-1-2">2.1.2: الاستراتيجيات والأدوات الرقمية</a><a class="std-chip practice" href="#std-2-1-3">2.1.3: تلبية احتياجات جميع المتعلمين</a><a class="std-chip practice" href="#std-2-2-2">2.2.2: أنشطة متسلسلة</a><a class="std-chip practice" href="#std-2-4-2">2.4.2: استخدام التمايز</a><a class="std-chip practice" href="#std-3-2-4">3.2.4: مسؤولية المتعلم</a></div>
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">خطة درس قائمة على التمايز — الهمزة المتطرفة (الخامس)</h4>
+                
+              </div>
+              <p class="evidence-desc">تمايز العمليات والمهام عبر أنماط التعلم (بصري، سمعي، حركي)، تدرج بلوم، المجموعات المرنة، والذكاءات المتعددة في الغلق — مع تغذية راجعة من أ. معاوية قواقنة.</p>
+              <div class="evidence-meta"><span>منفذة — 19/4/2026</span><a href="files/school-experience/lesson-plan-differentiated.pdf" target="_blank" rel="noopener noreferrer">فتح الخطة &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">خطة درس الهمزة المتطرفة وفق مبادئ UDL</h4>
+                
+              </div>
+              <p class="evidence-desc">مراعاة مبادئ التصميم الشامل للتعلم (تعدد وسائل التمثيل، والتعبير والأداء، والمشاركة) وبطاقة خروج ختامية.</p>
+              <div class="evidence-meta"><span>منفذة — 2/9/2026</span><a href="files/school-experience/lesson-plan-hamza-udl.pdf" target="_blank" rel="noopener noreferrer">فتح الخطة &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">خطة درس الأسئلة السابرة — الهمزة المتطرفة (الثامن)</h4>
+                
+              </div>
+              <p class="evidence-desc">تطبيق ميداني للأسئلة السابرة التوضيحية والتبريرية مع الصف الثامن (أ) — 40 طالبًا، موثّق بنموذج الملاحظة الصفية.</p>
+              <div class="evidence-meta"><span>منفذة — 25/10/2026</span><a href="files/pedagogy/action-research-lesson-plan.docx" target="_blank" rel="noopener noreferrer">فتح الخطة &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">خطة درس إلكتروني — نص «أحسنوا جواركم» (I-CARE)</h4>
+                
+              </div>
+              <p class="evidence-desc">دمج التعلم الثنائي والذكاء الاصطناعي بإشراف المعلم مع Mentimeter / Quizizz وتذكرة الخروج الرقمية.</p>
+              <div class="evidence-meta"><span>منفذة — 9/12/2026</span><a href="files/pedagogy/e-lesson-design-icare.docx" target="_blank" rel="noopener noreferrer">فتح الخطة &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">خطة درس الهمزة المتطرفة بالذكاء الاصطناعي (السابع)</h4>
+                
+              </div>
+              <p class="evidence-desc">توظيف Gemini وQuizizz AI وPadlet وCanva مع تدريب الطلبة على التحقق من دقة مخرجات الذكاء الاصطناعي.</p>
+              <div class="evidence-meta"><span>منفذة — 13/12</span><a href="files/school-experience/lesson-plan-ai-hamza.docx" target="_blank" rel="noopener noreferrer">فتح الخطة &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">خطة آلية التدريس وعرض PowerPoint التفاعلي</h4>
+                
+              </div>
+              <p class="evidence-desc">عرض تقديمي من 8 شرائح مبسطة وجاذبة («رحلة مع الهمزة المتطرفة — تحدي أبطال الصف الخامس») مع خطة آلية التدريس المرافقة.</p>
+              <div class="evidence-meta">
+                <a href="files/school-experience/teaching-mechanism-hamza.docx" target="_blank" rel="noopener noreferrer">خطة التدريس</a>
+                <a href="files/school-experience/hamza-presentation.pptx" target="_blank" rel="noopener noreferrer">عرض PPTX &larr;</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subheading 2.2 -->
+          <h3 id="practice-activities" class="req-subheading domain-practice">
+            <span class="req-num">2.2</span>
+            <span>أنشطة صفية مبتكرة</span>
+          </h3>
+          <div class="std-links"><a class="std-chip practice" href="#std-2-2-1">2.2.1: التواصل بوضوح</a><a class="std-chip practice" href="#std-2-2-2">2.2.2: خبرات وأنشطة متسلسلة</a><a class="std-chip practice" href="#std-2-3-1">2.3.1: بيئة داعمة وآمنة للجميع</a><a class="std-chip practice" href="#std-2-3-2">2.3.2: التأمل والتنظيم الذاتي</a><a class="std-chip practice" href="#std-3-1-1">3.1.1: العمل بفعالية مع المدرسة</a></div>
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">بناء بيئة تعلم داعمة (التعلم التعاوني)</h4>
+                
+              </div>
+              <p class="evidence-desc">توزيع الطلبة في مجموعات متجانسة باستخدام بطاقات ملونة وسبورة ذكية لتمييز الهمزة المتوسطة مع تغذية راجعة فورية.</p>
+              <div class="evidence-meta"><span>الصف الخامس الأساسي</span><a href="files/school-experience/supportive-learning-environment.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">دمج أصحاب العلاقة — نشاط المعلم الزائر</h4>
+                
+              </div>
+              <p class="evidence-desc">تنسيق حصة تشاركية مع الزميل أ. إياد العصيدة لمتابعة عمل المجموعات وتقديم تغذية راجعة مباشرة داخل الصف.</p>
+              <div class="evidence-meta"><span>منفذ — 29/4/2026</span><a href="files/school-experience/stakeholder-integration.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">نشاط «المدقق اللغوي» وبطاقات Canva الإرشادية</h4>
+                
+              </div>
+              <p class="evidence-desc">مهمة صفية مبتكرة يقوم فيها الطالب بتدقيق فقرة إملائية مولّدة بأخطاء مقصودة وتصميم بطاقة إرشادية تفاعلية وتطبيق روتين التفكير «الاتصال – التوسيع – التحدي».</p>
+              <div class="evidence-meta"><span>موثّق ضمن التدريس المصغر 2</span><a href="files/school-experience/microteaching-feedback-2.docx" target="_blank" rel="noopener noreferrer">فتح النموذج &larr;</a></div>
+            </article>
+          </div>
+
+          <!-- Subheading 2.3 -->
+          <h3 id="practice-course2" class="req-subheading domain-practice">
+            <span class="req-num">2.3</span>
+            <span>نماذج من مهمات المساق الثاني الرئيسية (البيداغوجيا)</span>
+          </h3>
+          <div class="std-links">
+            <a class="std-chip practice" href="#std-1-2-1">1.2.1: المعرفة البيداغوجية بالمحتوى</a>
+            <a class="std-chip practice" href="#std-1-2-3">1.2.3: التعليم القائم على الاستقصاء</a>
+            <a class="std-chip practice" href="#std-1-4-3">1.4.3: تقييم المنهاج</a>
+            <a class="std-chip practice" href="#std-2-1-2">2.1.2: اختيار استراتيجيات التدريس</a>
+            <a class="std-chip practice" href="#std-2-2-2">2.2.2: أنشطة متسلسلة</a>
+          </div>
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">المواءمة بين استراتيجيات التدريس الخمس</h4>
+                
+              </div>
+              <p class="evidence-desc">مواءمة نتاجات اللغة العربية من الصف الأول حتى العاشر مع الاستراتيجيات الأنسب (التعليم القائم على النشاطات، التفكير الناقد، الاستقصاء، التعلم التعاوني، والتدريس المباشر).</p>
+              <div class="evidence-meta"><span>المهمة القبلية</span><a href="files/pedagogy/pre-task-teaching-strategies.pdf" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">تعديل الخطة الدرسية ونموذج أنشطة التعلم</h4>
+                
+              </div>
+              <p class="evidence-desc">مجموعة المهمات القبلية لتحديد نقاط القوة والفجوات وتطوير خطط الدروس ونماذج أنشطة التعلم المتمركزة حول المتعلم.</p>
+              <div class="evidence-meta">
+                <a href="files/pedagogy/pre-task-lesson-revision.docx" target="_blank" rel="noopener noreferrer">تعديل الخطة</a>
+                <a href="files/pedagogy/pre-task-learning-activities.docx" target="_blank" rel="noopener noreferrer">الأنشطة &larr;</a>
+              </div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">قائمة معايير كتابة السؤال الاستقصائي</h4>
+                
+              </div>
+              <p class="evidence-desc">فحص وتعديل ستة أسئلة تربوية وفق المعايير الخمسة للسؤال الاستقصائي (محدد، واضح، مرتبط بالمبحث، متعلق بتعلم الطلبة، يمكن الإجابة عنه).</p>
+              <div class="evidence-meta"><span>تأسيس البحث الاستقصائي</span><a href="files/pedagogy/inquiry-questions-rubric.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+          </div>
+
+          <!-- Subheading 2.4 - 2.7: ACTION RESEARCH & POSTER -->
+          <div id="action-research" style="margin-top:2rem;">
+            <h3 class="req-subheading domain-practice">
+              <span class="req-num">2.4</span>
+              <span>مخطط البحث الاستقصائي</span>
+            </h3>
+          <div class="std-links"><a class="std-chip practice" href="#std-1-2-3">1.2.3: التعليم القائم على الاستقصاء</a><a class="std-chip practice" href="#std-2-2-4">2.2.4: جمع أدلة بشكل منهجي</a><a class="std-chip practice" href="#std-3-2-2">3.2.2: الوعي بالبحوث التربوية</a><a class="std-chip practice" href="#std-3-2-3">3.2.3: المساهمة في تطوير المدارس</a></div>
+            <div class="card">
+              <p style="margin:0 0 0.5rem;"><strong>السؤال الاستقصائي المعتمد (تاريخ 6/10/2026 — إشراف د. ميساء يحيى):</strong></p>
+              <blockquote style="margin:0.4rem 0 0.9rem; padding:0.75rem 1rem; background:var(--gold-soft); border-right:4px solid var(--gold); border-radius:3px; font-family:var(--font-serif); font-size:1.14rem; font-weight:700;">
+                «ما فاعلية توظيف استراتيجية الأسئلة السابرة في تنمية مهارة تحديد موضع كتابة الهمزة المتطرفة وفق حركة الحرف السابق لها في درس (الهمزة المتطرفة) في مبحث اللغة العربية لدى طلبة الصف الثامن الأساسي؟»
+              </blockquote>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <a class="btn btn-sm" href="files/pedagogy/action-research-question.docx" target="_blank" rel="noopener noreferrer">نموذج صياغة السؤال الاستقصائي</a>
+                <a class="btn btn-sm" href="files/pedagogy/action-research-overview.docx" target="_blank" rel="noopener noreferrer">نظرة عامة حول الاستقصاء والتحليل التأملي</a>
+                <a class="btn btn-sm" href="files/pedagogy/inquiry-questions-rubric.docx" target="_blank" rel="noopener noreferrer">معايير كتابة السؤال الاستقصائي</a>
+              </div>
+            </div>
+
+            <h3 class="req-subheading domain-practice">
+              <span class="req-num">2.5</span>
+              <span>تقرير البحث الاستقصائي والنتائج</span>
+            </h3>
+          <div class="std-links"><a class="std-chip practice" href="#std-2-2-3">2.2.3: توقعات عالية تحفز المتعلمين</a><a class="std-chip practice" href="#std-2-2-4">2.2.4: جمع الأدلة لتحسين التعليم</a><a class="std-chip practice" href="#std-2-4-3">2.4.3: تحليل التقييم وتحسين التخطيط</a><a class="std-chip practice" href="#std-3-2-2">3.2.2: البحوث التربوية</a></div>
+            <div class="research-metrics">
+              <div class="metric-card">
+                <span class="metric-kicker">متوسط الاختبار (عينة 20 طالبًا)</span>
+                <div class="metric-val">5.40 &rarr; 8.80</div>
+                <span class="metric-delta">+3.40 درجة من أصل 10</span>
+              </div>
+              <div class="metric-card gold">
+                <span class="metric-kicker">نسبة التعليل المنطقي الصحيح</span>
+                <div class="metric-val">25% &rarr; 82%</div>
+                <span class="metric-delta">+57 نقطة مئوية</span>
+              </div>
+              <div class="metric-card olive">
+                <span class="metric-kicker">الانحراف المعياري</span>
+                <div class="metric-val">1.75 &rarr; 0.85</div>
+                <span class="metric-delta">تجانس واستقرار أعلى للأداء</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-kicker">التقرير العام (50 مشاركًا)</span>
+                <div class="metric-val">58% &rarr; 86%</div>
+                <span class="metric-delta">رضا وتفاعل 92%</span>
+              </div>
+            </div>
+
+            <div class="chart-grid">
+              <div class="chart-card">
+                <h4 class="chart-title">مقارنة متوسط درجات الاختبار القبلي والبعدي (من 10)</h4>
+                <div class="chart-box">
+                  <canvas id="researchScoreChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-card">
+                <h4 class="chart-title">مؤشرات التحسن في التعليل والأداء العام (%)</h4>
+                <div class="chart-box">
+                  <canvas id="researchReasoningChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المتغير / الأداة</th>
+                    <th>التطبيق القبلي</th>
+                    <th>التطبيق البعدي</th>
+                    <th>مقدار التحسن / الدلالة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>المتوسط الحسابي لدرجات الاختبار (من 10)</td>
+                    <td class="num">5.40</td>
+                    <td class="num">8.80</td>
+                    <td class="num">+3.40 درجة (تحسن ملحوظ)</td>
+                  </tr>
+                  <tr>
+                    <td>الانحراف المعياري</td>
+                    <td class="num">1.75</td>
+                    <td class="num">0.85</td>
+                    <td>تجانس واستقرار أداء أعلى</td>
+                  </tr>
+                  <tr>
+                    <td>نسبة التفسير والتعليل النحوي/الإملائي الصحيح</td>
+                    <td class="num">25%</td>
+                    <td class="num">82%</td>
+                    <td class="num">+57% زيادة في التعليل المنطقي</td>
+                  </tr>
+                  <tr>
+                    <td>الأداء المهاري (بطاقة الملاحظة — التقرير العام)</td>
+                    <td class="num">52%</td>
+                    <td class="num">89%</td>
+                    <td class="num">+37% التزام بمعايير الأداء الجيد</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.75rem;">
+              <a class="btn btn-primary btn-sm" href="files/pedagogy/action-research-full-report.docx" target="_blank" rel="noopener noreferrer">تحميل تقرير البحث الاستقصائي الكامل مع الملاحق الـ 5</a>
+              <a class="btn btn-sm" href="files/pedagogy/action-research-lesson-plan.docx" target="_blank" rel="noopener noreferrer">خطة الدرس المنفذة في البحث</a>
+            </div>
+
+                        <h3 class="req-subheading domain-practice">
+              <span class="req-num">2.6</span>
+              <span>صور تطبيق البحث الاستقصائي</span>
+            </h3>
+            <div class="std-links">
+              <a class="std-chip practice" href="#std-2-2-4">2.2.4: توثيق الأدلة الميدانية</a>
+              <a class="std-chip practice" href="#std-2-3-1">2.3.1: بيئة صفية داعمة وآمنة</a>
+              <a class="std-chip practice" href="#std-3-2-2">3.2.2: البحوث التربوية</a>
+            </div>
+            <div class="card">
+              <p style="margin:0 0 0.4rem; font-size:0.9rem;">
+                توثيق ميداني مصوّر لتنفيذ استراتيجية الأسئلة السابرة في درس «الهمزة المتطرفة» للصف الثامن الأساسي، ويشمل السبورة الصفية وأهداف الحصة والاختبار القبلي، ونماذج من أوراق عمل الطلبة وإجاباتهم الميدانية. انقر على أي صورة لمعاينتها بحجم كامل.
+              </p>
+              <div class="photo-gallery">
+                <a class="photo-tile" href="files/research-photos/photo-10.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-10.jpg" alt="السبورة الصفية — الأسئلة السابرة والامتحان القبلي" loading="lazy">
+                  <span class="photo-tile-caption">السبورة الصفية — الأسئلة السابرة والامتحان القبلي</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-11.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-11.jpg" alt="نموذج إجابة طالب — تعليل رسم الهمزة المتطرفة" loading="lazy">
+                  <span class="photo-tile-caption">نموذج إجابة طالب — تعليل الهمزة المتطرفة</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-12.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-12.jpg" alt="ورقة اختبار وتدريب — الهمزة المتطرفة" loading="lazy">
+                  <span class="photo-tile-caption">ورقة اختبار وتدريب — الهمزة المتطرفة</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-01.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-01.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 1" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 1</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-02.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-02.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 2" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 2</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-03.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-03.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 3" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 3</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-04.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-04.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 4" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 4</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-05.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-05.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 5" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 5</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-06.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-06.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 6" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 6</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-07.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-07.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 7" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 7</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-08.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-08.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 8" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 8</span>
+                </a>
+                <a class="photo-tile" href="files/research-photos/photo-09.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="files/research-photos/photo-09.jpg" alt="تطبيق البحث الاستقصائي — لقطة صفية 9" loading="lazy">
+                  <span class="photo-tile-caption">توثيق ميداني — 9</span>
+                </a>
+              </div>
+            </div>
+
+            <h3 class="req-subheading domain-practice">
+              <span class="req-num">2.7</span>
+              <span>العرض التقديمي لتقرير البحث الاستقصائي (البوستر)</span>
+            </h3>
+            <div class="std-links">
+              <a class="std-chip practice" href="#std-2-2-4">2.2.4: عرض الأدلة والبيانات</a>
+              <a class="std-chip practice" href="#std-2-2-5">2.2.5: بناء حجج منطقية مترابطة</a>
+              <a class="std-chip practice" href="#std-3-2-2">3.2.2: الوعي بالبحوث التربوية</a>
+            </div>
+            <div class="poster-banner-card">
+              <div class="poster-banner-text">
+                <h4>البوستر الأكاديمي المصمّم للبحث الاستقصائي</h4>
+                <p>تصميم أكاديمي أفقي (A4/A1 Landscape) متجاوب مع الهاتف وجاهز للطباعة والحفظ كملف PDF، يضم: المشكلة، السؤال الاستقصائي، الإطار النظري، المنهجية، الاعتبارات الأخلاقية، الرسوم البيانية، أبرز النتائج، والتوصيات.</p>
+              </div>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <a class="btn btn-gold" href="poster.html" target="_blank" rel="noopener noreferrer">فتح البوستر في تبويب جديد</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subheading 2.8 -->
+          <h3 id="practice-assessment" class="req-subheading domain-practice">
+            <span class="req-num">2.8</span>
+            <span>أدوات تقويم تم إعدادها أو اختبارات وجدول المواصفات</span>
+          </h3>
+          <div class="std-links"><a class="std-chip practice" href="#std-1-1-5">1.1.5: أنواع التقييم</a><a class="std-chip practice" href="#std-1-4-3">1.4.3: تقييم المنهاج</a><a class="std-chip practice" href="#std-2-1-3">2.1.3: أطر عالمية (PISA/PIRLS)</a><a class="std-chip practice" href="#std-2-4-1">2.4.1: التقييم التكويني والختامي</a><a class="std-chip practice" href="#std-2-4-3">2.4.3: تحليل نتائج التقييم</a></div>
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">مهمة تقييم أسئلة اختبار (أطر PISA / PIRLS)</h4>
+                
+              </div>
+              <p class="evidence-desc">مراجعة وتعديل أسئلة الاستماع والقراءة والقواعد والإملاء والكتابة للصف الثامن لنقلها من التذكر الحرفي إلى الفهم الاستنتاجي والتفكير الناقد وعدم التحيز.</p>
+              <div class="evidence-meta"><span>اللغة العربية — الثامن</span><a href="files/pedagogy/test-evaluation-pirls-pisa.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">جدول المواصفات الإلكتروني</h4>
+                
+              </div>
+              <p class="evidence-desc">جدول مواصفات شامل لدروس وحدة الصف الثامن (الاستماع، التحدث، القراءة، القواعد، الكتابة) موزع حسب مستويات بلوم الستة والأوزان النسبية.</p>
+              <div class="evidence-meta"><span>لواء ماركا — 28/11/2026</span><a href="files/pedagogy/table-of-specifications.xlsx" target="_blank" rel="noopener noreferrer">تحميل الجدول &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">تصميم الموقف التقويمي وتوظيف استراتيجية التقويم</h4>
+                
+              </div>
+              <p class="evidence-desc">بناء مهمة أدائية فردية («المدقق اللغوي» للهمزة المتطرفة) وسلّم تقدير وصفي وقائمة رصد، مع تغذية راجعة من أ. إياد العضيدي.</p>
+              <div class="evidence-meta"><span>التقويم المعتمد على الأداء</span><a href="files/pedagogy/assessment-situation-design.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">التخطيط لتوظيف التقويم وتحليل النتائج</h4>
+                
+              </div>
+              <p class="evidence-desc">مصفوفة اتخاذ القرار في ضوء النتائج المرضية وغير المرضية والمحايدة، مرفقةً بملف Excel لتحليل النتائج من (10 حتى 100 درجة) وتأمل الممارسة.</p>
+              <div class="evidence-meta">
+                <a href="files/school-experience/planning-assessment-use.docx" target="_blank" rel="noopener noreferrer">خطة التقويم</a>
+                <a href="files/school-experience/results-analysis.xlsx" target="_blank" rel="noopener noreferrer">تحليل النتائج &larr;</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subheading 2.9 -->
+          <h3 id="practice-edtech" class="req-subheading domain-practice">
+            <span class="req-num">2.9</span>
+            <span>استخدام أدوات رقمية في التدريس</span>
+          </h3>
+          <div class="std-links"><a class="std-chip practice" href="#std-2-1-2">2.1.2: المصادر والأدوات الرقمية</a><a class="std-chip practice" href="#std-2-2-6">2.2.6: توظيف أدوات التعلّم الرقمية</a><a class="std-chip practice" href="#std-2-3-2">2.3.2: التنظيم والتأمل الذاتي</a><a class="std-chip practice" href="#std-3-2-4">3.2.4: تحمّل الطلبة مسؤولية تعلمهم</a></div>
+          <div class="evidence-list">
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">توظيف منصة MagicSchool AI في اللغة العربية</h4>
+                
+              </div>
+              <p class="evidence-desc">تحليل تربوي للمنصة وتطبيق عملي لأدوات <code>Text Leveler</code> و<code>Writing Feedback</code> و<code>Multiple Choice Quiz</code> و<code>Rubric Generator</code> في درس الهمزة المتوسطة.</p>
+              <div class="evidence-meta"><span>الذكاء الاصطناعي التربوي</span><a href="files/pedagogy/magicschool-ai-application.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">توظيف تطبيق Mentimeter في التدريس</h4>
+                
+              </div>
+              <p class="evidence-desc">استثمار سحابة الكلمات، والاختيار من متعدد، والمسابقات التنافسية، ومقاييس التأمل (Exit Ticket) لتعزيز مشاركة جميع الطلبة بمن فيهم الخجولون.</p>
+              <div class="evidence-meta"><span>تكنولوجيا التعليم</span><a href="files/pedagogy/mentimeter-application.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+
+            <article class="evidence-item">
+              <div class="evidence-item-head">
+                <h4 class="evidence-title">التكامل التقني في خطة «أحسنوا جواركم» (I-CARE)</h4>
+                
+              </div>
+              <p class="evidence-desc">توظيف تكاملي لأدوات رقمية وتشاركية لربط التعلم القبلي والتحليل الثنائي والتقويم الختامي وتوليد مواقف حياتية للنقاش.</p>
+              <div class="evidence-meta"><span>تعلم مدمج</span><a href="files/pedagogy/e-lesson-design-icare.docx" target="_blank" rel="noopener noreferrer">فتح الملف &larr;</a></div>
+            </article>
+          </div>
+
+          <!-- Subheading 2.10 - 2.13 -->
+          <div id="practice-forms" style="margin-top:1.75rem;">
+            <h3 class="req-subheading domain-practice">
+              <span class="req-num">2.10</span>
+              <span>أداة التطور المهني البنائية والختامية</span>
+            </h3>
+            <div class="std-links">
+              <a class="std-chip practice" href="#std-3-1-2">3.1.2: المسؤوليات المهنية</a>
+              <a class="std-chip practice" href="#std-3-2-1">3.2.1: التطوير المهني مدى الحياة</a>
+              <a class="std-chip practice" href="#std-3-2-4">3.2.4: تحمّل مسؤولية التطور المهني</a>
+            </div>
+            <div class="evidence-list">
+              <article class="evidence-item">
+                <div class="evidence-item-head"><h4 class="evidence-title">أداة تقييم التطور المهني — الخبرة المدرسية الأولى</h4></div>
+                <p class="evidence-desc">26 صفحة موثقة بمعايير المعلمين الثلاثة مع روابط الأدلة وتغذية راجعة مدرّسة المعلمين د. ميساء يحيى (تاريخ 4/6/2026).</p>
+                <div class="evidence-meta"><span>مكتملة ومُقيّمة</span><a href="files/school-experience/professional-development-tool-1.pdf" target="_blank" rel="noopener noreferrer">فتح الأداة &larr;</a></div>
+              </article>
+              <article class="evidence-item">
+                <div class="evidence-item-head"><h4 class="evidence-title">أداة تقييم التطور المهني — النسخة المحدّثة</h4></div>
+                <p class="evidence-desc">التحديث التراكمي لتتبع النمو المهني في الخبرتين المدرسيتين الأولى والثانية عبر مؤشرات مبتدئ / متمكن / خبير.</p>
+                <div class="evidence-meta"><span>البنائية والختامية</span><a href="files/school-experience/professional-development-tool-2.docx" target="_blank" rel="noopener noreferrer">فتح الأداة &larr;</a></div>
+              </article>
+            </div>
+
+            <h3 class="req-subheading domain-practice">
+              <span class="req-num">2.11</span>
+              <span>تقرير الجلسة الإرشادية البنائية والختامية</span>
+            </h3>
+            <div class="std-links">
+              <a class="std-chip practice" href="#std-1-2-1">1.2.1: المعرفة البيداغوجية (PCK)</a>
+              <a class="std-chip practice" href="#std-1-3-1">1.3.1: الثقافة المحلية</a>
+              <a class="std-chip practice" href="#std-2-1-2">2.1.2: الاستراتيجيات والمصادر</a>
+              <a class="std-chip practice" href="#std-3-1-1">3.1.1: العمل بفعالية مع المدرسة</a>
+              <a class="std-chip practice" href="#std-3-1-4">3.1.4: استخدام الموارد بنزاهة</a>
+              <a class="std-chip practice" href="#std-3-1-6">3.1.6: قنوات تواصل مثمرة</a>
+            </div>
+            <div class="evidence-list">
+              <article class="evidence-item">
+                <div class="evidence-item-head"><h4 class="evidence-title">الجلسة الإرشادية — الخبرة المدرسية الأولى</h4></div>
+                <p class="evidence-desc">رصد نقاط القوة (1.1.3، 2.2.1، 3.1.6) وتحديد أهداف النمو المهني الستة للمرحلة التالية بإشراف د. ميساء يحيى (4/6/2026).</p>
+                <div class="evidence-meta"><span>موقعة ومؤرخة</span><a href="files/school-experience/mentoring-session-1.pdf" target="_blank" rel="noopener noreferrer">فتح التقرير &larr;</a></div>
+              </article>
+              <article class="evidence-item">
+                <div class="evidence-item-head"><h4 class="evidence-title">الجلسة الإرشادية البنائية — الخبرة المدرسية الثانية</h4></div>
+                <p class="evidence-desc">مراجعة تحقق الأهداف السابقة الستة (جميعها تحققت بمستوى <strong>متمكن</strong>)، ورصد نقاط عمل الخبرة التالية بإشراف د. ميساء يحيى (29/12/2026).</p>
+                <div class="evidence-meta"><span>تقدم متميز</span><a href="files/school-experience/mentoring-session-2.docx" target="_blank" rel="noopener noreferrer">فتح التقرير &larr;</a></div>
+              </article>
+            </div>
+
+            <h3 class="req-subheading domain-practice">
+              <span class="req-num">2.12</span>
+              <span>نموذج التغذية الراجعة للتدريس المصغر (عدد 2)</span>
+            </h3>
+            <div class="std-links">
+              <a class="std-chip practice" href="#std-1-1-3">1.1.3: إجادة اللغة العربية</a>
+              <a class="std-chip practice" href="#std-2-2-1">2.2.1: التواصل بوضوح ودقة</a>
+              <a class="std-chip practice" href="#std-2-2-6">2.2.6: الأدوات الرقمية</a>
+              <a class="std-chip practice" href="#std-2-3-2">2.3.2: روتينات التفكير والتأمل الذاتي</a>
+            </div>
+            <div class="evidence-list">
+              <article class="evidence-item">
+                <div class="evidence-item-head"><h4 class="evidence-title">التدريس المصغر (1) — الهمزة المتطرفة</h4></div>
+                <p class="evidence-desc">تاريخ التنفيذ: <strong>5/10/2026</strong>. رصد نقاط القوة في التهيئة وإدارة الوقت والتغذية الراجعة، وخطة تطوير الأسئلة الاستقصائية ووقت الانتظار.</p>
+                <div class="evidence-meta"><span>النموذج الأول</span><a href="files/school-experience/microteaching-feedback-1.docx" target="_blank" rel="noopener noreferrer">فتح النموذج &larr;</a></div>
+              </article>
+              <article class="evidence-item">
+                <div class="evidence-item-head"><h4 class="evidence-title">التدريس المصغر (2) — التكنولوجيا والأسئلة الاستقصائية</h4></div>
+                <p class="evidence-desc">تاريخ التنفيذ: <strong>11/12/2026</strong>. توظيف Mentimeter وWordwall وPadlet وQuizizz وروتين «الاتصال – التوسيع – التحدي»، بتغذية راجعة من أ. إياد العضيدي.</p>
+                <div class="evidence-meta"><span>النموذج الثاني</span><a href="files/school-experience/microteaching-feedback-2.docx" target="_blank" rel="noopener noreferrer">فتح النموذج &larr;</a></div>
+              </article>
+            </div>
+
+            <h3 class="req-subheading domain-practice">
+              <span class="req-num">2.13</span>
+              <span>نموذج الملاحظة الرسمية (عدد 2)</span>
+            </h3>
+            <div class="std-links">
+              <a class="std-chip practice" href="#std-2-2-3">2.2.3: توقعات عالية تحفز المتعلمين</a>
+              <a class="std-chip practice" href="#std-2-3-1">2.3.1: بيئة صفية داعمة وآمنة</a>
+              <a class="std-chip practice" href="#std-3-1-2">3.1.2: المسؤوليات المهنية</a>
+              <a class="std-chip practice" href="#std-3-1-6">3.1.6: قنوات تواصل مع أصحاب العلاقة</a>
+            </div>
+            <div class="evidence-list">
+              <article class="evidence-item">
+                <div class="evidence-item-head"><h4 class="evidence-title">أداة الملاحظة الصفية والتغذية الراجعة (1)</h4></div>
+                <p class="evidence-desc">حصة الأسئلة السابرة (الهمزة المتطرفة) — الصف الثامن (40 طالبًا)، الأحد <strong>25/10/2026</strong>، بتوقيع د. ميساء يحيى وأ. إياد العضيدي.</p>
+                <div class="evidence-meta"><span>موثّق وموقّع</span><a href="files/school-experience/official-observation-1.docx" target="_blank" rel="noopener noreferrer">فتح النموذج &larr;</a></div>
+              </article>
+              <article class="evidence-item">
+                <div class="evidence-item-head"><h4 class="evidence-title">نموذج الملاحظة الصفية (2)</h4></div>
+                <p class="evidence-desc">نموذج الملاحظة الصفية المعتمد ضمن مساق البيداغوجيا، جاهز لتوثيق الزيارة الإشرافية الإضافية.</p>
+                <div class="evidence-meta"><span>مساق البيداغوجيا</span><a href="files/pedagogy/observation-template.docx" target="_blank" rel="noopener noreferrer">فتح النموذج &larr;</a></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             القسم الثاني — ثالثًا: أدلة الأخلاقيات المهنية
+             ============================================================ -->
+        <section id="ethics-domain" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">معايير المعلمين — ثالثًا: أدلة الأخلاقيات المهنية</h2>
+            <span class="part-banner-label">المعيار الثالث — أخلاقيات المهنة</span>
+          </div>
+
+          <h3 id="ethics-certificates" class="req-subheading domain-ethics">
+            <span class="req-num">3.1</span>
+            <span>شهادات حضور لدورات تدريبية (5 شهادات معتمدة من QRTA)</span>
+          </h3>
+          <div class="std-links"><a class="std-chip ethics" href="#std-2-2-6">2.2.6: أدوات التعلّم الرقمية</a><a class="std-chip ethics" href="#std-2-3-1">2.3.1: بيئة آمنة وإدارة السلوك</a><a class="std-chip ethics" href="#std-3-1-2">3.1.2: المسؤوليات المهنية</a><a class="std-chip ethics" href="#std-3-2-1">3.2.1: التطوير الشخصي والمهني مدى الحياة</a></div>
+          <div class="cert-grid">
+            <article class="cert-card">
+              <span class="cert-issuer">أكاديمية الملكة رانيا لتدريب المعلمين</span>
+              <h4 class="cert-title">الثقافة الرقمية: أساسيات العمل عبر الإنترنت</h4>
+              <span class="cert-date">تاريخ المنح: 5 أبريل 2026</span>
+              <a class="btn btn-sm" style="margin-top:auto;" href="files/certificates/cert-digital-literacy.jpg" target="_blank" rel="noopener noreferrer">عرض الشهادة</a>
+            </article>
+
+            <article class="cert-card">
+              <span class="cert-issuer">أكاديمية الملكة رانيا لتدريب المعلمين</span>
+              <h4 class="cert-title">لنتعلم بذكاء: الذكاء الاصطناعي في التعليم</h4>
+              <span class="cert-date">تاريخ المنح: 16 أغسطس 2026</span>
+              <a class="btn btn-sm" style="margin-top:auto;" href="files/certificates/cert-ai-in-education.pdf" target="_blank" rel="noopener noreferrer">عرض الشهادة</a>
+            </article>
+
+            <article class="cert-card">
+              <span class="cert-issuer">أكاديمية الملكة رانيا لتدريب المعلمين</span>
+              <h4 class="cert-title">اصنع مستقبل طلبتك: ستيم في التعليم</h4>
+              <span class="cert-date">تاريخ المنح: 16 أغسطس 2026</span>
+              <a class="btn btn-sm" style="margin-top:auto;" href="files/certificates/cert-stem-education.pdf" target="_blank" rel="noopener noreferrer">عرض الشهادة</a>
+            </article>
+
+            <article class="cert-card">
+              <span class="cert-issuer">أكاديمية الملكة رانيا لتدريب المعلمين</span>
+              <h4 class="cert-title">هندسة الأوامر في التعليم — عربي</h4>
+              <span class="cert-date">تاريخ المنح: 17 أغسطس 2026</span>
+              <a class="btn btn-sm" style="margin-top:auto;" href="files/certificates/cert-prompt-engineering.pdf" target="_blank" rel="noopener noreferrer">عرض الشهادة</a>
+            </article>
+
+            <article class="cert-card">
+              <span class="cert-issuer">أكاديمية الملكة رانيا لتدريب المعلمين</span>
+              <h4 class="cert-title">إدارة السلوك — المرشدين ومقدمي الرعاية</h4>
+              <span class="cert-date">تاريخ المنح: 17 أغسطس 2026</span>
+              <a class="btn btn-sm" style="margin-top:auto;" href="files/certificates/cert-behavior-management.pdf" target="_blank" rel="noopener noreferrer">عرض الشهادة</a>
+            </article>
+          </div>
+
+          <h3 id="ethics-evaluations" class="req-subheading domain-ethics">
+            <span class="req-num">3.2</span>
+            <span>تقييمات من مشرفين أو الصديق الناقد أو مدير المدرسة</span>
+          </h3>
+          <div class="std-links"><a class="std-chip ethics" href="#std-3-1-1">3.1.1: العمل بفعالية مع المدرسة</a><a class="std-chip ethics" href="#std-3-1-3">3.1.3: التعامل بلطف واحترام ونزاهة</a><a class="std-chip ethics" href="#std-3-1-5">3.1.5: الاحترام والالتزام تجاه المجتمع</a><a class="std-chip ethics" href="#std-3-1-6">3.1.6: قنوات تواصل مثمرة مع أصحاب العلاقة</a></div>
+          <div class="card">
+            <h4 style="margin:0 0 0.45rem; font-family:var(--font-serif); font-size:1.18rem;">التقييم الختامي الموقّع من الصديق الناقد ومدير المدرسة (18–19 نوفمبر 2026)</h4>
+            <p style="font-size:0.92rem; margin:0 0 0.7rem;">
+              <strong>شهادة الصديق الناقد (أ. إياد العضيدي):</strong> أشاد بالتمكن العميق في قواعد اللغة العربية والإملاء، ودقة التخطيط وفق UDL وتصنيف بلوم، وتهيئة بيئة صفية آمنة ومحفزة، وتوظيف أدوات التقويم البنائي والختامي، والانفتاح الإيجابي على التغذية الراجعة.
+            </p>
+            <blockquote style="margin:0.5rem 0 0.85rem; padding:0.7rem 1rem; background:var(--burgundy-soft); border-right:4px solid var(--burgundy); border-radius:3px; font-size:0.9rem;">
+              «أُثني على الجهد المهني المتميز الذي بذله المعلم الطالب معاوية خالد محمد أمين الربابعة خلال فترة التدريب والدعم والتوجيه... وقد لمسنا في المدرسة أثرًا إيجابيًا ملموسًا في تفاعل طلبة الصف الثامن الأساسي، وفي توظيف الأساليب التدريسية الحديثة وأدوات التقييم المتنوعة.»
+              <br><strong style="display:block; margin-top:0.35rem; font-size:0.82rem;">— أ. محمد عبد الفتاح، مدير مدرسة اليوبيل الذهبي الثانوية للبنين (19/11/2026)</strong>
+            </blockquote>
+            <a class="btn btn-primary btn-sm" href="files/school-experience/critical-friend-evaluation.docx" target="_blank" rel="noopener noreferrer">فتح نموذج التقييم الموقّع كاملًا</a>
+          </div>
+
+          <h3 id="ethics-future-plan" class="req-subheading domain-ethics">
+            <span class="req-num">3.3</span>
+            <span>خطة تطوير مهني مستقبلية</span>
+          </h3>
+          <div class="std-links"><a class="std-chip ethics" href="#std-3-2-1">3.2.1: التطوير مدى الحياة</a><a class="std-chip ethics" href="#std-3-2-3">3.2.3: المساهمة في تطوير المناهج والمدرسة</a><a class="std-chip ethics" href="#std-3-2-4">3.2.4: تحمل مسؤولية التعلم والتطور المهني</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المدى الزمني</th>
+                  <th>الأهداف المهنية والإجراءات العملية</th>
+                  <th>مؤشرات النجاح</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>المدى القريب</strong><br>(خلال شهر)</td>
+                  <td>تجريب كل أداة رقمية قبل الحصة ومراجعة مخرجات الذكاء الاصطناعي وفق قائمة تحقق لغوية ومنهاجية؛ تجهيز خطة بديلة ورقية؛ وتطبيق أدوار التعلم التعاوني وبطاقات الخروج الفردية في 3 حصص متتالية.</td>
+                  <td>تنفيذ دروس مدمجة دون أعطال تعيق التعلم؛ وتوثيق مشاركة جميع الطلبة وأخطائهم المتكررة.</td>
+                </tr>
+                <tr>
+                  <td><strong>المدى المتوسط</strong><br>(خلال فصل دراسي)</td>
+                  <td>بناء مكتبة أوامر (Prompts) موثوقة لدروس اللغة العربية؛ تصميم 3 دروس إضافية وفق نموذج I-CARE؛ وتعميم الأسئلة السابرة وزمن الانتظار (5–7 ثوانٍ) مع تلقي ملاحظات الصديق الناقد بعد كل درس.</td>
+                  <td>تحسن ملحوظ في دقة الرسم الإملائي والتعليل المنطقي لدى طلبة الصف الثامن والصفوف الأساسية.</td>
+                </tr>
+                <tr>
+                  <td><strong>المدى البعيد</strong><br>(عام دراسي فأكثر)</td>
+                  <td>مشاركة الخبرة مع زملاء المبحث ضمن مجتمعات التعلم المهنية؛ متابعة البحوث التربوية والسياسات الأخلاقية للذكاء الاصطناعي في التعليم؛ وتوثيق النتائج في ملف إنجاز مستدام.</td>
+                  <td>إسهام موثق في رفع جودة ممارسات قسم اللغة العربية في المدرسة واستدامة التعلم مدى الحياة.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>        <!-- ============================================================
+             مصفوفة ربط معايير المعلمين بالأدلة (وفق الوثيقة الرسمية)
+             ============================================================ -->
+        <section id="standards-matrix" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">مصفوفة ربط معايير المعلمين بالأدلة</h2>
+            <span class="part-banner-label">أكاديمية الملكة رانيا لتدريب المعلمين — الجامعة الأردنية</span>
+          </div>
+          <p class="section-lead">
+            وفق <strong>الدليل الإرشادي لملف الإنجاز</strong> ووثيقة <strong>معايير المعلمين الرسمية</strong> (التنقيح الأول في ضوء تنفيذها عام 2016/2017)،
+            تربط هذه المصفوفة كافة المعايير الفرعية الـ <strong>38</strong> بالأدلة والشواهد الموثّقة فعليًا في الملف مع بيان وجه الارتباط.
+            انقر على أي شارة معيار أعلى أقسام الأدلة للانتقال مباشرةً إلى صفّها هنا.
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-bottom:0.9rem;">
+            <a class="btn btn-primary btn-sm" href="files/guide/teachers-standards.docx" target="_blank" rel="noopener noreferrer">فتح وثيقة معايير المعلمين الرسمية</a>
+            <a class="btn btn-sm" href="files/guide/portfolio-guide.pdf" target="_blank" rel="noopener noreferrer">فتح الدليل الإرشادي لملف الإنجاز</a>
+          </div>
+
+          <div class="std-summary-strip" aria-label="ملخص تغطية معايير المعلمين">
+            <div class="std-summary-box">
+              <span class="std-summary-val">3</span>
+              <span class="std-summary-label">مجالات رئيسية رسمية</span>
+            </div>
+            <div class="std-summary-box teal">
+              <span class="std-summary-val">14</span>
+              <span class="std-summary-label">المعرفة المهنية (4 محاور)</span>
+            </div>
+            <div class="std-summary-box olive">
+              <span class="std-summary-val">14</span>
+              <span class="std-summary-label">الممارسة المهنية (4 محاور)</span>
+            </div>
+            <div class="std-summary-box burgundy">
+              <span class="std-summary-val">10</span>
+              <span class="std-summary-label">أخلاقيات المهنة (محوران)</span>
+            </div>
+            <div class="std-summary-box">
+              <span class="std-summary-val">38 / 38</span>
+              <span class="std-summary-label">معايير مرتبطة بأدلة موثّقة</span>
+            </div>
+          </div>
+
+          <div class="filter-bar no-print" id="stdFilterBar">
+            <input type="search" id="stdSearch" class="filter-input" placeholder="ابحث في المعايير (مثال: 2.2.4، التمايز، الاستقصاء، الرقمية، التقييم)..." aria-label="البحث في مصفوفة المعايير">
+            <button type="button" class="filter-chip active" data-std-filter="all">الكل (38)</button>
+            <button type="button" class="filter-chip" data-std-filter="knowledge">المعرفة المهنية (14)</button>
+            <button type="button" class="filter-chip" data-std-filter="practice">الممارسة المهنية (14)</button>
+            <button type="button" class="filter-chip" data-std-filter="ethics">أخلاقيات المهنة (10)</button>
+          </div>
+          <p id="stdFilterCount" style="font-size:0.82rem; color:var(--ink-muted); margin:-0.6rem 0 0.75rem;">عرض 38 من أصل 38 معيارًا رسميًا</p>
+
+          <!-- المجال الأول: المعرفة المهنية -->
+          <div class="std-domain-block" data-std-domain="knowledge">
+            <h3 class="std-matrix-domain knowledge">
+              <span>معيار المعلمين 1 — المعرفة المهنية</span>
+              <span class="std-domain-count">4 محاور • 14 معيارًا</span>
+            </h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:76px;">الرمز</th>
+                    <th style="width:32%;">المعيار الفرعي الرسمي</th>
+                    <th>الأدلة والشواهد المرتبطة ووجه التحقق</th>
+                  </tr>
+                </thead>
+                <tbody>
+                <tr class="std-sub-row"><td colspan="3">1.1 المعرفة بالمبحث</td></tr>
+
+                <tr class="std-row" id="std-1-1-1"><td class="num">1.1.1</td><td>فهم المعرفة بالمبحث أو المجال الذي سيتم تدريسه.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/content-analysis-maalam.pdf" target="_blank" rel="noopener noreferrer">تحليل محتوى: معالم مدهشة</a><a class="std-ev-link" href="files/pedagogy/content-analysis-pedagogy.doc" target="_blank" rel="noopener noreferrer">تحليل محتوى البيداغوجيا</a><a class="std-ev-link" href="files/school-experience/hamza-presentation.pptx" target="_blank" rel="noopener noreferrer">عرض الهمزة المتطرفة</a><a class="std-ev-link sec-jump" href="#knowledge-content">قسم 1.2 ↗</a></div><span class="std-rationale">تحليل دقيق للمفاهيم والقواعد الإملائية والتعميمات والمهارات اللغوية.</span></td></tr>
+
+                <tr class="std-row" id="std-1-1-2"><td class="num">1.1.2</td><td>امتلاك المعرفة اللازمة بالمحتوى لإيجاد خبرة ذات صلة وذات مغزى للمتعلمين.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/lesson-plan-differentiated.pdf" target="_blank" rel="noopener noreferrer">خطة درس التمايز</a><a class="std-ev-link" href="files/pedagogy/e-lesson-design-icare.docx" target="_blank" rel="noopener noreferrer">درس «أحسنوا جواركم» (I-CARE)</a><a class="std-ev-link" href="files/school-experience/lesson-plan-hamza-alt.docx" target="_blank" rel="noopener noreferrer">خطة معالم مدهشة</a><a class="std-ev-link sec-jump" href="#practice-lessons">قسم 2.1 ↗</a></div><span class="std-rationale">ربط قواعد اللغة العربية بمواقف حياتية ذات معنى (تحقق بمستوى متمكن في الجلسة الإرشادية 2).</span></td></tr>
+
+                <tr class="std-row" id="std-1-1-3"><td class="num">1.1.3</td><td>إجادة اللغة العربية أو الإنجليزية حسب المبحث.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/foundations/critical-essay-social-environment.pdf" target="_blank" rel="noopener noreferrer">المقالة النقدية</a><a class="std-ev-link" href="files/school-experience/diploma-journey-essay.docx" target="_blank" rel="noopener noreferrer">مقال رحلتي في الدبلوم</a><a class="std-ev-link" href="files/school-experience/microteaching-feedback-2.docx" target="_blank" rel="noopener noreferrer">التدريس المصغر 2</a><a class="std-ev-link sec-jump" href="#knowledge-essays">قسم 1.1 ↗</a></div><span class="std-rationale">دقة اللغة العربية وسلامة الأسلوب النحوي والإملائي في التقارير والمقالات والمواقف الصفية.</span></td></tr>
+
+                <tr class="std-row" id="std-1-1-4"><td class="num">1.1.4</td><td>امتلاك المعرفة بنمو الطفل (مع التركيز على الجانب النفسي للطفل).</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/planning-learning-theories.pdf" target="_blank" rel="noopener noreferrer">التخطيط وفق الخصائص النمائية</a><a class="std-ev-link" href="files/foundations/forum-learning-theories.txt" target="_blank" rel="noopener noreferrer">مناقشة نظريات التعلم والنمو</a><a class="std-ev-link" href="files/foundations/critical-essay-social-environment.pdf" target="_blank" rel="noopener noreferrer">المقالة النقدية (البيئة الاجتماعية)</a><a class="std-ev-link sec-jump" href="#knowledge-course1">قسم 1.3 ↗</a></div><span class="std-rationale">مراعاة الحاجات النفسية والاجتماعية وخصائص الطفولة المتأخرة والمراهقة المبكرة عند التخطيط.</span></td></tr>
+
+                <tr class="std-row" id="std-1-1-5"><td class="num">1.1.5</td><td>فهم أنواع التقييم المختلفة للتعلّم.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/case-study-assessment-fael.docx" target="_blank" rel="noopener noreferrer">دراسة حالة: تقويم مفهوم الفاعل</a><a class="std-ev-link" href="files/pedagogy/case-study-edtech-tools.docx" target="_blank" rel="noopener noreferrer">دراسة حالة: الأدوات التكنولوجية العشر</a><a class="std-ev-link" href="files/pedagogy/test-evaluation-pirls-pisa.docx" target="_blank" rel="noopener noreferrer">تقييم أسئلة الاختبار</a><a class="std-ev-link sec-jump" href="#case-studies">قسم 1.4 ↗</a></div><span class="std-rationale">التمييز المنهجي بين التقويم القبلي والتكويني والختامي والقائم على الأداء والتغذية الراجعة.</span></td></tr>
+
+                <tr class="std-sub-row"><td colspan="3">1.2 المعرفة بالمحتوى التربوي</td></tr>
+
+                <tr class="std-row" id="std-1-2-1"><td class="num">1.2.1</td><td>امتلاك المعرفة البيداغوجية المناسبة بالمحتوى للمتعلمين ومجال الدراسة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/pre-task-teaching-strategies.pdf" target="_blank" rel="noopener noreferrer">المواءمة بين استراتيجيات التدريس</a><a class="std-ev-link" href="files/pedagogy/pre-task-strategy-alignment.docx" target="_blank" rel="noopener noreferrer">مهمة مواءمة الاستراتيجيات</a><a class="std-ev-link" href="files/school-experience/mentoring-session-2.docx" target="_blank" rel="noopener noreferrer">الجلسة الإرشادية 2</a><a class="std-ev-link sec-jump" href="#practice-course2">قسم 2.3 ↗</a></div><span class="std-rationale">مواءمة الاستراتيجيات والتمثيلات المناسبة لتدريس مهارات العربية (تحقق بمستوى متمكن في الجلسة الإرشادية 2).</span></td></tr>
+
+                <tr class="std-row" id="std-1-2-2"><td class="num">1.2.2</td><td>فهم نظريات التعلم وأهميتها في الممارسة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/planning-learning-theories.pdf" target="_blank" rel="noopener noreferrer">التخطيط في ضوء نظريات التعلم</a><a class="std-ev-link" href="files/foundations/practices-supporting-learning.pdf" target="_blank" rel="noopener noreferrer">ممارسات السقالات التعليمية</a><a class="std-ev-link" href="files/foundations/forum-learning-theories.txt" target="_blank" rel="noopener noreferrer">مناقشة نظريات التعلم</a><a class="std-ev-link sec-jump" href="#knowledge-course1">قسم 1.3 ↗</a></div><span class="std-rationale">تطبيق النظرية البنائية وفيغوتسكي والسقالات التعليمية في تفسير وتطوير الممارسة الصفية.</span></td></tr>
+
+                <tr class="std-row" id="std-1-2-3"><td class="num">1.2.3</td><td>معرفة وفهم مبادئ وممارسات التعلم والتعليم القائمة على الاستقصاء.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/inquiry-questions-rubric.docx" target="_blank" rel="noopener noreferrer">معايير السؤال الاستقصائي</a><a class="std-ev-link" href="files/pedagogy/action-research-question.docx" target="_blank" rel="noopener noreferrer">السؤال الاستقصائي المعتمد</a><a class="std-ev-link" href="files/pedagogy/action-research-overview.docx" target="_blank" rel="noopener noreferrer">نظرة عامة حول الاستقصاء</a><a class="std-ev-link sec-jump" href="#action-research">قسم 2.4 ↗</a></div><span class="std-rationale">بناء سؤال استقصائي محدد وقابل للقياس وتصميم دورة استقصاء قائمة على الأسئلة السابرة.</span></td></tr>
+
+                <tr class="std-sub-row"><td colspan="3">1.3 المعرفة بالسياق</td></tr>
+
+                <tr class="std-row" id="std-1-3-1"><td class="num">1.3.1</td><td>فهم الثقافة والتقاليد المحلية وتأثيرها على الممارسة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/foundations/forum-curriculum-types.txt" target="_blank" rel="noopener noreferrer">مناقشة المنهاج الخفي والموروث الثقافي</a><a class="std-ev-link" href="files/foundations/case-study-change-management.pdf" target="_blank" rel="noopener noreferrer">دراسة حالة: إدارة التغيير</a><a class="std-ev-link" href="files/school-experience/mentoring-session-1.pdf" target="_blank" rel="noopener noreferrer">الجلسة الإرشادية 1</a><a class="std-ev-link sec-jump" href="#forum-discussions">قسم 1.3.ب ↗</a></div><span class="std-rationale">توظيف الموروث الثقافي والمناسبات الوطنية وفهم ثقافة المدرسة عند التخطيط والتنفيذ.</span></td></tr>
+
+                <tr class="std-row" id="std-1-3-2"><td class="num">1.3.2</td><td>القدرة على تحديد العوامل المتعلقة بخصائص المتعلم والبيئة الملائمة للتعلم.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/foundations/critical-essay-social-environment.pdf" target="_blank" rel="noopener noreferrer">المقالة النقدية حول بيئة التعلم</a><a class="std-ev-link" href="files/foundations/forum-supportive-environment.txt" target="_blank" rel="noopener noreferrer">مناقشة البيئة الداعمة</a><a class="std-ev-link" href="files/foundations/forum-positive-relationships.txt" target="_blank" rel="noopener noreferrer">مناقشة العلاقات الإيجابية</a><a class="std-ev-link sec-jump" href="#forum-discussions">قسم 1.3.ب ↗</a></div><span class="std-rationale">تحديد الأبعاد المادية والنفسية والاجتماعية للبيئة الآمنة وعلاقتها بدافعية الطلبة.</span></td></tr>
+
+                <tr class="std-row" id="std-1-3-3"><td class="num">1.3.3</td><td>القدرة على تحديد القضايا الرئيسة المتعلقة بالطلبة ذوي الاحتياجات التعليمية الخاصة وصعوبات التعلم.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/inclusion-case-visual-impairment.pdf" target="_blank" rel="noopener noreferrer">دمج حالة: ضعف بصر شديد</a><a class="std-ev-link" href="files/foundations/forum-stakeholders-inclusion.txt" target="_blank" rel="noopener noreferrer">مناقشة أصحاب العلاقة في الدمج</a><a class="std-ev-link sec-jump" href="#knowledge-practices">قسم 1.5 ↗</a></div><span class="std-rationale">تحديد الترتيبات المكانية والبصرية والسمعية وتنسيق أدوار غرفة المصادر والمرشد والأقران.</span></td></tr>
+
+                <tr class="std-sub-row"><td colspan="3">1.4 المعرفة بالمنهاج</td></tr>
+
+                <tr class="std-row" id="std-1-4-1"><td class="num">1.4.1</td><td>فهم متطلبات المنهاج المحلي.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/reading-skill-progression.pdf" target="_blank" rel="noopener noreferrer">تتبع تطور مهارة القراءة الفهمية</a><a class="std-ev-link" href="files/foundations/curriculum-goals-competencies.pdf" target="_blank" rel="noopener noreferrer">غايات المناهج وكفايات التعلم</a><a class="std-ev-link sec-jump" href="#knowledge-content">قسم 1.2 ↗</a></div><span class="std-rationale">ربط نتاجات الدروس بالإطار العام للمناهج والتسلسل الرأسي للمهارات وفلسفة التربية الوطنية.</span></td></tr>
+
+                <tr class="std-row" id="std-1-4-2"><td class="num">1.4.2</td><td>فهم المبادئ الأساسية لتخطيط المناهج وتصميمها.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/content-analysis-maalam.pdf" target="_blank" rel="noopener noreferrer">تحليل المحتوى</a><a class="std-ev-link" href="files/foundations/forum-content-analysis-planning.txt" target="_blank" rel="noopener noreferrer">مناقشة تحليل المحتوى والتخطيط</a><a class="std-ev-link" href="files/school-experience/lesson-plan-hamza-alt.docx" target="_blank" rel="noopener noreferrer">خطة معالم مدهشة</a><a class="std-ev-link sec-jump" href="#knowledge-content">قسم 1.2 ↗</a></div><span class="std-rationale">اشتقاق خطط الدروس والأنشطة من تحليل المحتوى (مفاهيم، مهارات، قيم، تعميمات).</span></td></tr>
+
+                <tr class="std-row" id="std-1-4-3"><td class="num">1.4.3</td><td>فهم المبادئ الأساسية لتقييم المنهاج.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/foundations/lesson-plan-evaluation.pdf" target="_blank" rel="noopener noreferrer">تقييم الخطة الدرسية (توماس أديسون)</a><a class="std-ev-link" href="files/pedagogy/pre-task-lesson-revision.docx" target="_blank" rel="noopener noreferrer">تعديل الخطة الدرسية</a><a class="std-ev-link" href="files/pedagogy/test-evaluation-pirls-pisa.docx" target="_blank" rel="noopener noreferrer">تقييم أسئلة الاختبار</a><a class="std-ev-link sec-jump" href="#knowledge-practices">قسم 1.5 ↗</a></div><span class="std-rationale">فحص اتساق النتاجات والأنشطة والتقويم ومراجعة الاختبارات وفق أطر الجودة العالمية.</span></td></tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- المجال الثاني: الممارسة المهنية -->
+          <div class="std-domain-block" data-std-domain="practice">
+            <h3 class="std-matrix-domain practice">
+              <span>معيار المعلمين 2 — الممارسة المهنية</span>
+              <span class="std-domain-count">4 محاور • 14 معيارًا</span>
+            </h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:76px;">الرمز</th>
+                    <th style="width:32%;">المعيار الفرعي الرسمي</th>
+                    <th>الأدلة والشواهد المرتبطة ووجه التحقق</th>
+                  </tr>
+                </thead>
+                <tbody>
+                <tr class="std-sub-row"><td colspan="3">2.1 التخطيط</td></tr>
+
+                <tr class="std-row" id="std-2-1-1"><td class="num">2.1.1</td><td>الاستخدام الفعّال للمبحث والمعرفة البيداغوجية بالمحتوى التربوي عند القيام بالتخطيط والتدريس وتقييم التعلم وتقويمه.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/lesson-plan-hamza-udl.pdf" target="_blank" rel="noopener noreferrer">خطة الهمزة المتطرفة (UDL)</a><a class="std-ev-link" href="files/school-experience/teaching-mechanism-hamza.docx" target="_blank" rel="noopener noreferrer">خطة آلية التدريس</a><a class="std-ev-link" href="files/school-experience/lesson-plan-hamza-detailed.docx" target="_blank" rel="noopener noreferrer">خطة تفصيلية (الهمزة)</a><a class="std-ev-link" href="files/school-experience/final-lesson-plan-se1.pdf" target="_blank" rel="noopener noreferrer">خطة ختامية (الخبرة 1)</a><a class="std-ev-link sec-jump" href="#practice-lessons">قسم 2.1 ↗</a></div><span class="std-rationale">دمج المعرفة الإملائية بالتصميم الشامل للتعلم (UDL) وتسلسل التقييم في خطط منفذة فعليًا.</span></td></tr>
+
+                <tr class="std-row" id="std-2-1-2"><td class="num">2.1.2</td><td>اختيار استراتيجيات التدريس ومصادره (تشمل أدوات التعلّم الرقمية) وفقًا لحاجات الطلبة المختلفة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/magicschool-ai-application.docx" target="_blank" rel="noopener noreferrer">توظيف MagicSchool AI</a><a class="std-ev-link" href="files/pedagogy/mentimeter-application.docx" target="_blank" rel="noopener noreferrer">توظيف Mentimeter</a><a class="std-ev-link" href="files/pedagogy/case-study-ai-icare-english.docx" target="_blank" rel="noopener noreferrer">دراسة حالة I-CARE</a><a class="std-ev-link" href="files/pedagogy/pre-task-strategy-alignment.docx" target="_blank" rel="noopener noreferrer">مواءمة الاستراتيجيات</a><a class="std-ev-link" href="files/school-experience/mentoring-session-2.docx" target="_blank" rel="noopener noreferrer">الجلسة الإرشادية 2</a><a class="std-ev-link sec-jump" href="#practice-edtech">قسم 2.9 ↗</a></div><span class="std-rationale">اختيار مصادر وتطبيقات رقمية متناسبة مع احتياجات الطلبة (تحقق بمستوى متمكن في الجلسة الإرشادية 2).</span></td></tr>
+
+                <tr class="std-row" id="std-2-1-3"><td class="num">2.1.3</td><td>التخطيط للتدريس لتلبية احتياجات جميع المتعلمين وتمكينهم من مواكبة متطلبات أعمارهم بنجاح محليًا وعالميًا.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/lesson-plan-differentiated.pdf" target="_blank" rel="noopener noreferrer">خطة درس قائمة على التمايز</a><a class="std-ev-link" href="files/pedagogy/test-evaluation-pirls-pisa.docx" target="_blank" rel="noopener noreferrer">أطر PISA / PIRLS</a><a class="std-ev-link" href="files/school-experience/final-lesson-plan-se1.pdf" target="_blank" rel="noopener noreferrer">خطة ختامية (الخبرة 1)</a><a class="std-ev-link sec-jump" href="#practice-lessons">قسم 2.1 ↗</a></div><span class="std-rationale">مراعاة متطلبات الأعمار والمهارات العالمية للقراءة والتفكير الناقد ضمن خطط متمايزة.</span></td></tr>
+
+                <tr class="std-sub-row"><td colspan="3">2.2 التعلم والتعليم</td></tr>
+
+                <tr class="std-row" id="std-2-2-1"><td class="num">2.2.1</td><td>التواصل بوضوح ودقة مع المتعلمين وأصحاب العلاقة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/stakeholder-integration.pdf" target="_blank" rel="noopener noreferrer">دمج المعلم الزائر</a><a class="std-ev-link" href="files/school-experience/microteaching-feedback-1.docx" target="_blank" rel="noopener noreferrer">التدريس المصغر 1</a><a class="std-ev-link" href="files/school-experience/microteaching-feedback-2.docx" target="_blank" rel="noopener noreferrer">التدريس المصغر 2</a><a class="std-ev-link sec-jump" href="#practice-activities">قسم 2.2 ↗</a></div><span class="std-rationale">وضوح التعليمات، سلامة النبرة والتواصل غير اللفظي، والتنسيق الفاعل مع الزملاء والمرشدة.</span></td></tr>
+
+                <tr class="std-row" id="std-2-2-2"><td class="num">2.2.2</td><td>إنشاء واستخدام مجموعة متسلسلة من الخبرات والأنشطة المرتبطة بأهداف تعليمية واضحة ومناسبة لتعزيز إنجازات المتعلم.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/action-research-lesson-plan.docx" target="_blank" rel="noopener noreferrer">خطة الأسئلة السابرة</a><a class="std-ev-link" href="files/pedagogy/pre-task-learning-activities.docx" target="_blank" rel="noopener noreferrer">نماذج أنشطة التعلم</a><a class="std-ev-link" href="files/school-experience/hamza-presentation.pptx" target="_blank" rel="noopener noreferrer">عرض الهمزة التفاعلي</a><a class="std-ev-link sec-jump" href="#practice-course2">قسم 2.3 ↗</a></div><span class="std-rationale">تسلسل منطقي من التهيئة واستثارة المعرفة القبلية إلى الاستكشاف والتطبيق والتقويم الختامي.</span></td></tr>
+
+                <tr class="std-row" id="std-2-2-3"><td class="num">2.2.3</td><td>صياغة توقعات عالية تلهم وتحفز المتعلمين والمحافظة على استدامتها.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/official-observation-1.docx" target="_blank" rel="noopener noreferrer">الملاحظة الصفية (25/10/2026)</a><a class="std-ev-link" href="files/pedagogy/action-research-full-report.docx" target="_blank" rel="noopener noreferrer">تقرير البحث الاستقصائي</a><a class="std-ev-link sec-jump" href="#initiatives">مبادرة المدقق اللغوي ↗</a></div><span class="std-rationale">توظيف أسئلة سابرة وزمن انتظار (5–7 ثوانٍ) لنقل الطلبة من التخمين إلى التعليل المنطقي.</span></td></tr>
+
+                <tr class="std-row" id="std-2-2-4"><td class="num">2.2.4</td><td>جمع أدلة واستخدامها بشكل منهجي لتحسين التعليم والتعلم.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/action-research-full-report.docx" target="_blank" rel="noopener noreferrer">تقرير البحث والملاحق الـ 5</a><a class="std-ev-link" href="files/school-experience/results-analysis.xlsx" target="_blank" rel="noopener noreferrer">تحليل النتائج</a><a class="std-ev-link sec-jump" href="#action-research">صور البحث الميداني (12) ↗</a></div><span class="std-rationale">بيانات قبلية وبعدية وأوراق عمل وصور صفية موثّقة أثبتت تحسن المتوسط من 5.40 إلى 8.80.</span></td></tr>
+
+                <tr class="std-row" id="std-2-2-5"><td class="num">2.2.5</td><td>بناء حجج منطقية مترابطة حول القضايا والممارسات التعليمية.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/foundations/critical-essay-social-environment.pdf" target="_blank" rel="noopener noreferrer">المقالة النقدية</a><a class="std-ev-link" href="files/pedagogy/reflective-essay-ai-icare.docx" target="_blank" rel="noopener noreferrer">المقال التأملي (I-CARE)</a><a class="std-ev-link" href="poster.html" target="_blank" rel="noopener noreferrer">بوستر البحث الاستقصائي</a><a class="std-ev-link sec-jump" href="#knowledge-essays">قسم 1.1 ↗</a></div><span class="std-rationale">تأسيس القرارات والتأملات المهنية على حجج مدعومة بالأدلة الميدانية والمراجع المحكّمة.</span></td></tr>
+
+                <tr class="std-row" id="std-2-2-6"><td class="num">2.2.6</td><td>توظيف أدوات التعلّم الرقمية المناسبة في تطوير التعلم.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/lesson-plan-ai-hamza.docx" target="_blank" rel="noopener noreferrer">خطة الهمزة بالذكاء الاصطناعي</a><a class="std-ev-link" href="files/school-experience/microteaching-feedback-2.docx" target="_blank" rel="noopener noreferrer">التدريس المصغر 2</a><a class="std-ev-link" href="files/certificates/cert-ai-in-education.pdf" target="_blank" rel="noopener noreferrer">شهادة AI</a><a class="std-ev-link" href="files/certificates/cert-digital-literacy.jpg" target="_blank" rel="noopener noreferrer">شهادة الثقافة الرقمية</a><a class="std-ev-link" href="files/certificates/cert-prompt-engineering.pdf" target="_blank" rel="noopener noreferrer">شهادة هندسة الأوامر</a><a class="std-ev-link sec-jump" href="#practice-edtech">قسم 2.9 ↗</a></div><span class="std-rationale">دمج Mentimeter وWordwall وPadlet وQuizizz وGemini وCanva مع خطط بديلة ورقية.</span></td></tr>
+
+                <tr class="std-sub-row"><td colspan="3">2.3 بيئة التعلم</td></tr>
+
+                <tr class="std-row" id="std-2-3-1"><td class="num">2.3.1</td><td>إيجاد بيئة داعمة وآمنة للجميع والحفاظ عليها.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/supportive-learning-environment.pdf" target="_blank" rel="noopener noreferrer">بناء بيئة تعلم داعمة</a><a class="std-ev-link" href="files/foundations/forum-positive-relationships.txt" target="_blank" rel="noopener noreferrer">مناقشة العلاقات الإيجابية</a><a class="std-ev-link" href="files/certificates/cert-behavior-management.pdf" target="_blank" rel="noopener noreferrer">شهادة إدارة السلوك</a><a class="std-ev-link" href="files/school-experience/official-observation-1.docx" target="_blank" rel="noopener noreferrer">الملاحظة الصفية</a><a class="std-ev-link sec-jump" href="#practice-activities">قسم 2.2 ↗</a></div><span class="std-rationale">تعزيز الاحترام المتبادل وأدوار التعلم التعاوني وتقبل الخطأ بوصفه فرصة للتعلم.</span></td></tr>
+
+                <tr class="std-row" id="std-2-3-2"><td class="num">2.3.2</td><td>خلق بيئة تعليمية وإدارتها بشكل فعّال لتمكين المتعلمين من التأمل بتعلمهم وتقييمه باستخدام التنظيم الذاتي.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/e-lesson-design-icare.docx" target="_blank" rel="noopener noreferrer">التأمل في نموذج I-CARE</a><a class="std-ev-link" href="files/pedagogy/mentimeter-application.docx" target="_blank" rel="noopener noreferrer">تذكرة الخروج التأملية</a><a class="std-ev-link" href="files/school-experience/microteaching-feedback-2.docx" target="_blank" rel="noopener noreferrer">روتين الاتصال–التوسيع–التحدي</a><a class="std-ev-link sec-jump" href="#practice-edtech">قسم 2.9 ↗</a></div><span class="std-rationale">توظيف تذاكر الخروج وروتينات التفكير ومهام التدقيق الذاتي لتعزيز التأمل والتنظيم الذاتي.</span></td></tr>
+
+                <tr class="std-sub-row"><td colspan="3">2.4 التقييم</td></tr>
+
+                <tr class="std-row" id="std-2-4-1"><td class="num">2.4.1</td><td>اعتماد نهج متوازن لاستخدام التقييم التكويني والختامي لدعم تعلم الطلاب.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/table-of-specifications.xlsx" target="_blank" rel="noopener noreferrer">جدول المواصفات</a><a class="std-ev-link" href="files/pedagogy/assessment-situation-design.docx" target="_blank" rel="noopener noreferrer">تصميم الموقف التقويمي</a><a class="std-ev-link" href="files/pedagogy/case-study-assessment-fael.docx" target="_blank" rel="noopener noreferrer">دراسة حالة تقويم الفاعل</a><a class="std-ev-link sec-jump" href="#practice-assessment">قسم 2.8 ↗</a></div><span class="std-rationale">الموازنة بين سلالم التقدير والمهام الأدائية والاختبارات الموزونة وفق تصنيف بلوم.</span></td></tr>
+
+                <tr class="std-row" id="std-2-4-2"><td class="num">2.4.2</td><td>استخدام التمايز في التعلم والتعليم لتلبية احتياجات الطلاب على اختلاف قدراتهم.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/foundations/differentiation-analysis.docx" target="_blank" rel="noopener noreferrer">تحليل التمايز (نص وصفي)</a><a class="std-ev-link" href="files/school-experience/lesson-plan-differentiated.pdf" target="_blank" rel="noopener noreferrer">خطة درس التمايز</a><a class="std-ev-link" href="files/foundations/forum-differentiated-instruction.txt" target="_blank" rel="noopener noreferrer">مناقشة التمايز</a><a class="std-ev-link sec-jump" href="#practice-lessons">قسم 2.1 ↗</a></div><span class="std-rationale">تمايز المحتوى والعملية والمنتج بثلاثة مستويات دعم (داعم، متوسط، متقدم) وفق توملنسون.</span></td></tr>
+
+                <tr class="std-row" id="std-2-4-3"><td class="num">2.4.3</td><td>جمع وتحليل واستخدام التقييم لتحسين التعلم والكشف عن نقاط القوة والقصور في التخطيط.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/planning-assessment-use.docx" target="_blank" rel="noopener noreferrer">التخطيط لتوظيف التقويم</a><a class="std-ev-link" href="files/school-experience/results-analysis.xlsx" target="_blank" rel="noopener noreferrer">ملف تحليل النتائج</a><a class="std-ev-link" href="files/pedagogy/action-research-full-report.docx" target="_blank" rel="noopener noreferrer">تحليل بيانات البحث</a><a class="std-ev-link sec-jump" href="#practice-assessment">قسم 2.8 ↗</a></div><span class="std-rationale">بناء مصفوفة اتخاذ قرار وتحليل إحصائي للنتائج وتصميم أنشطة علاجية وإثرائية.</span></td></tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- المجال الثالث: أخلاقيات المهنة -->
+          <div class="std-domain-block" data-std-domain="ethics">
+            <h3 class="std-matrix-domain ethics">
+              <span>معيار المعلمين 3 — أخلاقيات المهنة</span>
+              <span class="std-domain-count">محوران • 10 معايير</span>
+            </h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:76px;">الرمز</th>
+                    <th style="width:32%;">المعيار الفرعي الرسمي</th>
+                    <th>الأدلة والشواهد المرتبطة ووجه التحقق</th>
+                  </tr>
+                </thead>
+                <tbody>
+                <tr class="std-sub-row"><td colspan="3">3.1 المعلمون كمهنيين</td></tr>
+
+                <tr class="std-row" id="std-3-1-1"><td class="num">3.1.1</td><td>العمل بفعالية مع المدرسة والمجتمع المحلي بتوفير مستويات عالية من الخدمة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/stakeholder-integration.pdf" target="_blank" rel="noopener noreferrer">نشاط المعلم الزائر</a><a class="std-ev-link" href="files/school-experience/critical-friend-evaluation.docx" target="_blank" rel="noopener noreferrer">تقييم مدير المدرسة</a><a class="std-ev-link" href="files/school-experience/mentoring-session-2.docx" target="_blank" rel="noopener noreferrer">الجلسة الإرشادية 2</a><a class="std-ev-link sec-jump" href="#ethics-evaluations">قسم 3.2 ↗</a></div><span class="std-rationale">تعاون فاعل مع الإدارة والزملاء وأنشطة تشاركية ترفع جودة الخدمة التعليمية (تحقق بمستوى متمكن).</span></td></tr>
+
+                <tr class="std-row" id="std-3-1-2"><td class="num">3.1.2</td><td>فهم وتنفيذ المسؤوليات والحقوق المهنية بشكل كامل.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/professional-development-tool-1.pdf" target="_blank" rel="noopener noreferrer">أداة التطور المهني 1</a><a class="std-ev-link" href="files/school-experience/professional-development-tool-2.docx" target="_blank" rel="noopener noreferrer">أداة التطور المهني 2</a><a class="std-ev-link" href="files/pedagogy/observation-template.docx" target="_blank" rel="noopener noreferrer">نموذج الملاحظة الصفية</a><a class="std-ev-link sec-jump" href="#practice-forms">قسم 2.10 ↗</a></div><span class="std-rationale">الالتزام الكامل بمتطلبات الدبلوم والتوثيق المهني وأدوات التقييم البنائية والختامية.</span></td></tr>
+
+                <tr class="std-row" id="std-3-1-3"><td class="num">3.1.3</td><td>التعامل مع الآخرين بلطف واحترام ونزاهة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/critical-friend-evaluation.docx" target="_blank" rel="noopener noreferrer">التقييم الختامي الموقّع</a><a class="std-ev-link" href="files/foundations/forum-positive-relationships.txt" target="_blank" rel="noopener noreferrer">مناقشة العلاقات الإيجابية</a><a class="std-ev-link sec-jump" href="#ethics-evaluations">قسم 3.2 ↗</a></div><span class="std-rationale">تفاعلات مهنية قائمة على الاحترام وتقبّل التغذية الراجعة البنّاءة من الصديق الناقد والزملاء.</span></td></tr>
+
+                <tr class="std-row" id="std-3-1-4"><td class="num">3.1.4</td><td>استخدام الموارد بنزاهة وتثقيف المتعلمين للقيام بذلك.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/reflective-essay-ai-icare.docx" target="_blank" rel="noopener noreferrer">أخلاقيات الذكاء الاصطناعي وتوثيقه</a><a class="std-ev-link" href="files/school-experience/lesson-plan-ai-hamza.docx" target="_blank" rel="noopener noreferrer">تدريب الطلبة على نقد مخرجات AI</a><a class="std-ev-link" href="files/school-experience/mentoring-session-2.docx" target="_blank" rel="noopener noreferrer">نقاط عمل الجلسة 2</a><a class="std-ev-link sec-jump" href="#initiatives">مبادرة المدقق اللغوي ↗</a></div><span class="std-rationale">الالتزام بالأمانة العلمية ومراعاة الخصوصية وتدريب الطلبة على التحقق من المصادر الرقمية.</span></td></tr>
+
+                <tr class="std-row" id="std-3-1-5"><td class="num">3.1.5</td><td>إظهار الاحترام والتقدير والالتزام تجاه المجتمع الذي يعملون فيه.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/mentoring-session-1.pdf" target="_blank" rel="noopener noreferrer">الجلسة الإرشادية 1</a><a class="std-ev-link" href="files/school-experience/content-analysis-maalam.pdf" target="_blank" rel="noopener noreferrer">مشروع الخدمة المجتمعية المدرسية</a><a class="std-ev-link sec-jump" href="#ethics-evaluations">قسم 3.2 ↗</a></div><span class="std-rationale">المشاركة في المناسبات الوطنية ودمج مشروعات لوحات إرشادية تخدم المجتمع المدرسي.</span></td></tr>
+
+                <tr class="std-row" id="std-3-1-6"><td class="num">3.1.6</td><td>إيجاد قنوات تواصل مثمرة والحفاظ عليها مع أصحاب العلاقة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/official-observation-1.docx" target="_blank" rel="noopener noreferrer">الملاحظة الصفية الموقّعة</a><a class="std-ev-link" href="files/school-experience/critical-friend-evaluation.docx" target="_blank" rel="noopener noreferrer">تغذية الصديق الناقد والمدير</a><a class="std-ev-link" href="files/school-experience/mentoring-session-1.pdf" target="_blank" rel="noopener noreferrer">الجلسة الإرشادية 1</a><a class="std-ev-link sec-jump" href="#ethics-evaluations">قسم 3.2 ↗</a></div><span class="std-rationale">استمرارية التواصل الموثق مع د. ميساء يحيى ومدير المدرسة والصديق الناقد وأصحاب العلاقة.</span></td></tr>
+
+                <tr class="std-sub-row"><td colspan="3">3.2 التنمية المهنية</td></tr>
+
+                <tr class="std-row" id="std-3-2-1"><td class="num">3.2.1</td><td>إظهار المعرفة بضرورة الالتزام بالتطوير الشخصي والمهني مدى الحياة.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/certificates/cert-digital-literacy.jpg" target="_blank" rel="noopener noreferrer">شهادة الثقافة الرقمية</a><a class="std-ev-link" href="files/certificates/cert-ai-in-education.pdf" target="_blank" rel="noopener noreferrer">شهادة AI</a><a class="std-ev-link" href="files/certificates/cert-stem-education.pdf" target="_blank" rel="noopener noreferrer">شهادة STEM</a><a class="std-ev-link" href="files/certificates/cert-prompt-engineering.pdf" target="_blank" rel="noopener noreferrer">شهادة هندسة الأوامر</a><a class="std-ev-link" href="files/certificates/cert-behavior-management.pdf" target="_blank" rel="noopener noreferrer">شهادة إدارة السلوك</a><a class="std-ev-link sec-jump" href="#ethics-future-plan">خطة التطوير المستقبلية ↗</a></div><span class="std-rationale">إتمام 5 دورات معتمدة من QRTA وبناء خطة تطوير مهني قريبة ومتوسطة وبعيدة المدى.</span></td></tr>
+
+                <tr class="std-row" id="std-3-2-2"><td class="num">3.2.2</td><td>إظهار الوعي بالبحوث التربوية ومساهمتها في التعليم والتعلم.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/pedagogy/action-research-full-report.docx" target="_blank" rel="noopener noreferrer">تقرير البحث الاستقصائي</a><a class="std-ev-link" href="poster.html" target="_blank" rel="noopener noreferrer">بوستر البحث الاستقصائي</a><a class="std-ev-link" href="files/school-experience/diploma-journey-essay.docx" target="_blank" rel="noopener noreferrer">مقال رحلتي في الدبلوم</a><a class="std-ev-link sec-jump" href="#action-research">قسم 2.5 ↗</a></div><span class="std-rationale">توظيف البحث الإجرائي والأدبيات المحكّمة لتحسين الممارسات الصفية (تحقق بمستوى متمكن).</span></td></tr>
+
+                <tr class="std-row" id="std-3-2-3"><td class="num">3.2.3</td><td>التفكير بعمق في كيفية المساهمة الفعالة في تطوير المناهج الدراسية والتخطيط لتطوير المدارس.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/foundations/case-study-change-management.pdf" target="_blank" rel="noopener noreferrer">دراسة حالة: إدارة التغيير</a><a class="std-ev-link" href="files/school-experience/diploma-journey-essay.docx" target="_blank" rel="noopener noreferrer">مقال رحلتي في الدبلوم</a><a class="std-ev-link" href="files/pedagogy/action-research-overview.docx" target="_blank" rel="noopener noreferrer">التحليل التأملي وتوصيات الاستقصاء</a><a class="std-ev-link sec-jump" href="#ethics-future-plan">قسم 3.3 ↗</a></div><span class="std-rationale">صياغة توصيات عملية لتطوير قسم اللغة العربية وبناء مجتمعات التعلم المهنية.</span></td></tr>
+
+                <tr class="std-row" id="std-3-2-4"><td class="num">3.2.4</td><td>تقدير المهنية من خلال تحمل الطلبة مسؤولية تعلمهم وتطورهم المهني.</td><td><div class="std-ev-list"><a class="std-ev-link" href="files/school-experience/lesson-plan-ai-hamza.docx" target="_blank" rel="noopener noreferrer">التحقق الذاتي من المخرجات</a><a class="std-ev-link" href="files/pedagogy/magicschool-ai-application.docx" target="_blank" rel="noopener noreferrer">التصحيح الذاتي عبر MagicSchool</a><a class="std-ev-link" href="files/school-experience/professional-development-tool-1.pdf" target="_blank" rel="noopener noreferrer">أداة التطور المهني 1</a><a class="std-ev-link sec-jump" href="#ethics-future-plan">قسم 3.3 ↗</a></div><span class="std-rationale">تمكين الطلبة من تحمل مسؤولية تعلمهم بالتدقيق الذاتي وتوثيق المعلم مسؤولية نموه المهني.</span></td></tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             الصفحة الاختيارية: بصمات تربوية — مبادرات تُلهم
+             ============================================================ -->
+        <section id="initiatives" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">بصمات تربوية — مبادرات تُلهم</h2>
+            <span class="part-banner-label">قصة نجاح ومبادرة صفية</span>
+          </div>
+
+          <div class="std-links">
+            <a class="std-chip" href="#std-1-2-3">1.2.3: التعلم القائم على الاستقصاء</a>
+            <a class="std-chip practice" href="#std-2-2-3">2.2.3: توقعات عالية تحفز المتعلمين</a>
+            <a class="std-chip practice" href="#std-2-2-6">2.2.6: أدوات التعلّم الرقمية</a>
+            <a class="std-chip ethics" href="#std-3-1-4">3.1.4: استخدام الموارد بنزاهة</a>
+            <a class="std-chip ethics" href="#std-3-2-2">3.2.2: البحوث التربوية</a>
+          </div>
+          <div class="card" style="border-top:4px solid var(--teal);">
+            <h3 style="font-family:var(--font-serif); font-size:1.45rem; margin:0 0 0.85rem; color:var(--teal);">
+              اسم المبادرة: «الطالب المدقّق اللغوي» — توظيف الأسئلة السابرة والذكاء الاصطناعي النقدي في إملاء الصف الثامن
+            </h3>
+
+            <div class="grid-2">
+              <div>
+                <h4 style="margin:0 0 0.35rem; font-size:0.94rem; color:var(--gold);">وصف المبادرة والمشكلة</h4>
+                <p style="font-size:0.89rem; margin:0 0 0.85rem;">
+                  لوحظ تسرّع الطلبة في الإجابة الإملائية دون تعليلٍ منطقي، وميل بعضهم إلى الاعتماد الأعمى على الأدوات الرقمية. فكانت الفكرة تحويل الطالب من متلقٍ إلى <strong>مدقق لغوي ناقد</strong> يحاور الأسئلة السابرة، ويكتشف الأخطاء المقصودة في فقرة مولّدة عبر الذكاء الاصطناعي، ويصححها مبررًا ذلك بقاعدة الدرس، مع تصميم بطاقات إرشادية مدرسية (في وحدة معالم مدهشة).
+                </p>
+
+                <h4 style="margin:0 0 0.35rem; font-size:0.94rem; color:var(--gold);">1. السياق والمكان</h4>
+                <p style="font-size:0.89rem; margin:0 0 0.85rem;">مدرسة اليوبيل الذهبي الثانوية للبنين — مديرية التربية والتعليم للواء ماركا — طلبة الصف الثامن الأساسي (شعبة أ، 40 طالبًا).</p>
+
+                <h4 style="margin:0 0 0.35rem; font-size:0.94rem; color:var(--gold);">2. دور المعلم الطالب</h4>
+                <p style="font-size:0.89rem; margin:0;">تخطيط الحصة وفق نموذج I-CARE، صياغة الأسئلة السابرة التوضيحية والتبريرية، إعداد الاختبار القبلي والبعدي، مراجعة مخرجات الذكاء الاصطناعي قبل الحصة، ومتابعة عمل المجموعات وتقديم التغذية الراجعة الفورية.</p>
+              </div>
+
+              <div>
+                <h4 style="margin:0 0 0.35rem; font-size:0.94rem; color:var(--gold);">3. الأثر والنتائج</h4>
+                <ul style="font-size:0.89rem; margin:0 0 0.85rem; padding-right:1.2rem;">
+                  <li>ارتفاع متوسط درجات الاختبار من <strong>5.40</strong> إلى <strong>8.80</strong> من 10.</li>
+                  <li>ارتفاع نسبة التعليل المنطقي الصحيح من <strong>25%</strong> إلى <strong>82%</strong>.</li>
+                  <li>تحول التفاعل الصفي إلى حوارٍ آمنٍ يشرك الطلبة المتحفظين والمتوسطين.</li>
+                </ul>
+
+                <h4 style="margin:0 0 0.35rem; font-size:0.94rem; color:var(--gold);">4. الأدلة المرفقة</h4>
+                <p style="font-size:0.86rem; margin:0 0 0.85rem;">
+                  <a href="poster.html" target="_blank" rel="noopener noreferrer">بوستر البحث الاستقصائي</a> &bull;
+                  <a href="files/pedagogy/action-research-full-report.docx" target="_blank" rel="noopener noreferrer">تقرير البحث والملاحق</a> &bull;
+                  <a href="files/school-experience/official-observation-1.docx" target="_blank" rel="noopener noreferrer">الملاحظة الصفية</a> &bull;
+                  <a href="files/school-experience/content-analysis-maalam.pdf" target="_blank" rel="noopener noreferrer">تحليل المحتوى</a>
+                </p>
+
+                <h4 style="margin:0 0 0.35rem; font-size:0.94rem; color:var(--gold);">5. تأمل</h4>
+                <p style="font-size:0.89rem; margin:0;">تعلّمتُ أن الخطأ — سواءٌ من الطالب أم من أداة الذكاء الاصطناعي — يصبح أقوى مدخلٍ للتعلم العميق متى ما أحسن المعلم إدارته بسؤالٍ سابرٍ وبيئةٍ آمنة. وقد عززت هذه التجربة ثقتي بقدرة البحث الإجرائي على تحسين ممارساتي بصورة مستدامة.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             الأرشيف الكامل للمرفقات (بحث وتصفية فورية)
+             ============================================================ -->
+        <section id="archive" class="portfolio-section">
+          <div class="part-banner">
+            <h2 class="section-title">الأرشيف الكامل للملفات والمرفقات</h2>
+            <span class="part-banner-label" id="archiveCount">عرض جميع الملفات الموثقة</span>
+          </div>
+          <p class="section-lead">يمكنك البحث باسم أي ملف أو تصفيته حسب الفئة، وتُفتح جميع الملفات في تبويب جديد دون مغادرة ملف الإنجاز.</p>
+
+          <div class="filter-bar no-print">
+            <input type="search" id="archiveSearch" class="filter-input" placeholder="ابحث في المرفقات (مثل: همزة، بحث، دراسة حالة، شهادة، مناقشة)..." aria-label="البحث في الأرشيف">
+            <button type="button" class="filter-chip active" data-filter="all">الكل</button>
+            <button type="button" class="filter-chip" data-filter="cert">شهادات</button>
+            <button type="button" class="filter-chip" data-filter="foundations">المساق الأول والمنتدى</button>
+            <button type="button" class="filter-chip" data-filter="school">الخبرة المدرسية</button>
+            <button type="button" class="filter-chip" data-filter="pedagogy">البيداغوجيا والبحث</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اسم الوثيقة / الشاهد</th>
+                  <th>المساق / القسم</th>
+                  
+                  <th>الفتح</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-archive-category="cert"><td>دليل ملف الإنجاز الرسمي (QRTA)</td><td>مرجع</td><td><a href="files/guide/portfolio-guide.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="cert"><td>وثيقة معايير المعلمين الرسمية (QRTA — الجامعة الأردنية)</td><td>مرجع</td><td><a href="files/guide/teachers-standards.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="cert"><td>شهادة: الثقافة الرقمية — أساسيات العمل عبر الإنترنت</td><td>مقدمة الدبلوم</td><td><a href="files/certificates/cert-digital-literacy.jpg" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="cert"><td>شهادة: لنتعلم بذكاء — الذكاء الاصطناعي في التعليم</td><td>مقدمة الدبلوم</td><td><a href="files/certificates/cert-ai-in-education.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="cert"><td>شهادة: اصنع مستقبل طلبتك — ستيم في التعليم</td><td>مقدمة الدبلوم</td><td><a href="files/certificates/cert-stem-education.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="cert"><td>شهادة: هندسة الأوامر في التعليم — عربي</td><td>مقدمة الدبلوم</td><td><a href="files/certificates/cert-prompt-engineering.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="cert"><td>شهادة: إدارة السلوك — المرشدين ومقدمي الرعاية</td><td>مقدمة الدبلوم</td><td><a href="files/certificates/cert-behavior-management.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+
+                <tr data-archive-category="foundations"><td>المقالة النقدية: بيئة التعلم الاجتماعية والعلاقات الإيجابية</td><td>أساسيات التعلم</td><td><a href="files/foundations/critical-essay-social-environment.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>دراسة حالة: إدارة التغيير والصراع التربوي (دون تنفيذ)</td><td>أساسيات التعلم</td><td><a href="files/foundations/case-study-change-management.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>تحليل التمايز في درس اللغة العربية (نص وصفي)</td><td>أساسيات التعلم</td><td><a href="files/foundations/differentiation-analysis.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>مهمة غايات المناهج وكفايات التعلم</td><td>أساسيات التعلم</td><td><a href="files/foundations/curriculum-goals-competencies.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>ممارسات تعليمية تدعم تعلم الطلبة</td><td>أساسيات التعلم</td><td><a href="files/foundations/practices-supporting-learning.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>تقييم الخطة الدرسية (توماس أديسون)</td><td>أساسيات التعلم</td><td><a href="files/foundations/lesson-plan-evaluation.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>مناقشة منتدى: أثر بناء العلاقات الإيجابية</td><td>منتدى الدبلوم</td><td><a href="files/foundations/forum-positive-relationships.txt" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>مناقشة منتدى: أنواع المناهج</td><td>منتدى الدبلوم</td><td><a href="files/foundations/forum-curriculum-types.txt" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>مناقشة منتدى: التدريس القائم على التمايز</td><td>منتدى الدبلوم</td><td><a href="files/foundations/forum-differentiated-instruction.txt" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>مناقشة منتدى: بناء بيئة تعلم داعمة وإدارتها</td><td>منتدى الدبلوم</td><td><a href="files/foundations/forum-supportive-environment.txt" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>مناقشة منتدى: دور أصحاب العلاقة في الدمج</td><td>منتدى الدبلوم</td><td><a href="files/foundations/forum-stakeholders-inclusion.txt" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>مناقشة منتدى: علاقة تحليل المحتوى بالتخطيط</td><td>منتدى الدبلوم</td><td><a href="files/foundations/forum-content-analysis-planning.txt" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="foundations"><td>مناقشة منتدى: الممارسات التدريسية ونظريات التعلم</td><td>منتدى الدبلوم</td><td><a href="files/foundations/forum-learning-theories.txt" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+
+                <tr data-archive-category="school"><td>مقال رحلتي في الدبلوم بوصفي معلم لغة عربية</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/diploma-journey-essay.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>أداة تقييم التطور المهني (1) — الخبرة الأولى</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/professional-development-tool-1.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>أداة تقييم التطور المهني (2) — النسخة المحدّثة</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/professional-development-tool-2.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>الجلسة الإرشادية البنائية — الخبرة الأولى</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/mentoring-session-1.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>الجلسة الإرشادية البنائية — الخبرة الثانية</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/mentoring-session-2.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>نموذج التغذية الراجعة للتدريس المصغر (1)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/microteaching-feedback-1.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>نموذج التغذية الراجعة للتدريس المصغر (2)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/microteaching-feedback-2.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>التقييم الختامي من الصديق الناقد ومدير المدرسة</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/critical-friend-evaluation.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>أداة الملاحظة الصفية والتغذية الراجعة (25/10/2026)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/official-observation-1.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>خطة درس قائمة على التمايز — الهمزة المتطرفة</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/lesson-plan-differentiated.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>خطة درس الهمزة المتطرفة (مبادئ UDL)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/lesson-plan-hamza-udl.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>خطة درس الهمزة المتطرفة بالذكاء الاصطناعي</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/lesson-plan-ai-hamza.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>خطة درس تفصيلية (الهمزة المتطرفة — إضافية 1)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/lesson-plan-hamza-detailed.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>خطة درس (معالم مدهشة — إضافية 2)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/lesson-plan-hamza-alt.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>خطة ختامية — الخبرة المدرسية الأولى</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/final-lesson-plan-se1.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>آلية التدريس (الهمزة المتطرفة)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/teaching-mechanism-hamza.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>عرض PowerPoint: رحلة مع الهمزة المتطرفة (8 شرائح)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/hamza-presentation.pptx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>تحليل محتوى وحدة: معالم مدهشة</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/content-analysis-maalam.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>تحليل النتائج (درجات 10 إلى 100)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/results-analysis.xlsx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>التخطيط لتوظيف التقويم في العملية التعليمية</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/planning-assessment-use.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>التخطيط في ضوء نظريات التعلم والخصائص النمائية</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/planning-learning-theories.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>بناء بيئة تعلم داعمة (التعلم التعاوني)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/supportive-learning-environment.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>دمج أصحاب العلاقة (المعلم الزائر)</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/stakeholder-integration.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>دمج حالة: ضعف بصر شديد</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/inclusion-case-visual-impairment.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="school"><td>تتبع تطور مهارة القراءة الفهمية عبر الصفوف</td><td>الخبرة المدرسية</td><td><a href="files/school-experience/reading-skill-progression.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+
+                <tr data-archive-category="pedagogy"><td>تقرير البحث الاستقصائي الكامل مع الملاحق الخمسة</td><td>بيداغوجيا</td><td><a href="files/pedagogy/action-research-full-report.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>صياغة السؤال الاستقصائي المعتمد (6/10/2026)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/action-research-question.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>نظرة عامة حول البحث الاستقصائي والتحليل التأملي</td><td>بيداغوجيا</td><td><a href="files/pedagogy/action-research-overview.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>خطة درس الأسئلة السابرة (منفذة ضمن البحث)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/action-research-lesson-plan.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>قائمة معايير كتابة السؤال الاستقصائي</td><td>بيداغوجيا</td><td><a href="files/pedagogy/inquiry-questions-rubric.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>مقال تأملي: الذكاء الاصطناعي ونموذج I-CARE</td><td>بيداغوجيا</td><td><a href="files/pedagogy/reflective-essay-ai-icare.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>دراسة حالة: تقويم تعلم مفهوم الفاعل (دون تنفيذ)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/case-study-assessment-fael.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>دراسة حالة: الذكاء الاصطناعي في الإنجليزية (دون تنفيذ)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/case-study-ai-icare-english.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>دراسة حالة: الأدوات التكنولوجية العشر (دون تنفيذ)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/case-study-edtech-tools.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>تقييم أسئلة اختبار وفق أطر PISA / PIRLS</td><td>بيداغوجيا</td><td><a href="files/pedagogy/test-evaluation-pirls-pisa.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>جدول المواصفات الإلكتروني (الصف الثامن)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/table-of-specifications.xlsx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>تصميم الموقف التقويمي وتوظيف استراتيجية التقويم</td><td>بيداغوجيا</td><td><a href="files/pedagogy/assessment-situation-design.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>تصميم درس إلكتروني: أحسنوا جواركم (I-CARE)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/e-lesson-design-icare.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>توظيف منصة MagicSchool AI</td><td>بيداغوجيا</td><td><a href="files/pedagogy/magicschool-ai-application.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>توظيف تطبيق Mentimeter</td><td>بيداغوجيا</td><td><a href="files/pedagogy/mentimeter-application.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>تحليل محتوى (مساق البيداغوجيا)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/content-analysis-pedagogy.doc" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>المهمة القبلية: اختيار استراتيجية التدريس الأنسب</td><td>بيداغوجيا</td><td><a href="files/pedagogy/pre-task-teaching-strategies.pdf" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>مهمة قبلية: تعديل الخطة الدرسية</td><td>بيداغوجيا</td><td><a href="files/pedagogy/pre-task-lesson-revision.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>مهمة قبلية: المواءمة بين استراتيجيات التدريس</td><td>بيداغوجيا</td><td><a href="files/pedagogy/pre-task-strategy-alignment.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>مهمة قبلية: نموذج أنشطة التعلم الأنسب</td><td>بيداغوجيا</td><td><a href="files/pedagogy/pre-task-learning-activities.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+                <tr data-archive-category="pedagogy"><td>نموذج الملاحظة الصفية (قالب إضافي)</td><td>بيداغوجيا</td><td><a href="files/pedagogy/observation-template.docx" target="_blank" rel="noopener noreferrer">فتح</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <span>ملف إنجاز المعلم الطالب: <strong>معاوية خالد محمد أمين الربابعة</strong> (197911) — الدبلوم المهني في التعليم (QRTA)</span>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- Smooth In-Browser Document Preview Modal (Desktop & Mobile) -->
+  <div class="preview-modal" id="previewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-backdrop" id="previewBackdrop"></div>
+    <div class="preview-dialog">
+      <header class="preview-header">
+        <div class="preview-header-info">
+          <span class="badge" id="previewBadge">FILE</span>
+          <h3 class="preview-title" id="previewTitle">معاينة الملف</h3>
+        </div>
+        <div class="preview-header-actions">
+          <a class="btn btn-sm btn-hide-mobile" id="previewOpenTab" href="#" target="_blank" rel="noopener noreferrer">فتح في تبويب جديد</a>
+          <a class="btn btn-sm btn-hide-mobile" id="previewDownload" href="#" download>تحميل</a>
+          <button type="button" class="preview-close-btn" id="previewCloseBtn" aria-label="إغلاق المعاينة">
+            <span>إغلاق</span>
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </header>
+      <div class="preview-body" id="previewBody"></div>
+      <footer class="preview-footer">
+        <span id="previewMeta">اضغط Esc أو زر إغلاق للعودة</span>
+        <span style="display:flex; gap:0.85rem;">
+          <a id="previewFooterOpen" href="#" onclick="document.getElementById('previewOpenTab').click(); return false;" style="font-weight:600;">فتح في تبويب جديد</a>
+          <a id="previewFooterDownload" href="#" onclick="document.getElementById('previewDownload').click(); return false;" style="font-weight:600;">تحميل الملف</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+</body>
+</html>
